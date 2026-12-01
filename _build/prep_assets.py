@@ -164,6 +164,8 @@ def main():
         "yj": ["yj_open.jpg", "yj_lantern.jpg", "yj_fill.jpg", "yj_on.jpg", "yj_tea.jpg", "yj_close.jpg", "yj_board.jpg"],
         "sh": ["sh_panel.jpg", "sh_main.png", "sh_emo.png", "sh_boy.png", "sh_ham.png"],
         "st": ["st.jpg"],
+        "hap": ["hap.jpg"],
+        "ibda": ["ibda.jpg"],
         "kda": ["kda_spread.jpg", "kda_ahri.png", "kda_akali.png", "kda_evelynn.png", "kda_kaisa.png"],
         "tag": ["tag_money.jpg", "tag_ring.jpg"],
         "himo": ["himo_1.jpg", "himo_2.jpg"],
