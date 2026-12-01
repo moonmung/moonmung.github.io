@@ -156,6 +156,17 @@ h1, h2, h3, p { margin: 0; }
 .p-hero .num { color: var(--accent); }
 .p-hero h1 { font-size: clamp(52px, 10vw, 152px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; margin: 16px 0 24px; }
 .p-hero .one { font-size: clamp(18px, 2vw, 26px); letter-spacing: -0.02em; color: var(--ink-2); max-width: 32em; line-height: 1.5; }
+.demo-btn {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 28px;
+  padding: 12px 20px; border-radius: 999px; background: var(--ink); color: var(--paper);
+  font-weight: 600; font-size: 15px; transition: background .2s, transform .2s;
+}
+.demo-btn:hover { background: var(--accent); transform: translateY(-1px); }
+.demo-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+.demo-row .demo-btn { margin-top: 0; }
+.demo-btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.demo-btn.ghost:hover { background: var(--ink); color: var(--paper); }
+.demo-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g); border-top: 1px solid var(--ink); margin-top: clamp(36px, 5vw, 64px); padding-top: 16px; }
 .meta div .mono { color: var(--muted); display: block; margin-bottom: 4px; }
 .meta div span:last-child { font-size: 15px; font-weight: 600; }
