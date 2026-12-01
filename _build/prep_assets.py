@@ -160,7 +160,7 @@ def main():
     # ── Design ── (작품별 갤러리, 긴 변 1600px, 투명 PNG는 갤러리 배경색 위에 합성)
     design_sets = {
         "mg": ["mg_main.jpg", "mg_honey.jpg", "mg_wasabi.jpg", "mg_mix.jpg", "mg_board.jpg"],
-        "yj": ["yj_open.jpg", "yj_lantern.jpg", "yj_fill.jpg", "yj_on.jpg", "yj_tea.jpg", "yj_close.jpg", "yj_board.jpg"],
+        "yj": ["yj_tea.jpg", "yj_open.jpg", "yj_lantern.jpg", "yj_fill.jpg", "yj_on.jpg", "yj_close.jpg", "yj_board.jpg"],
         "sh": ["sh_panel.jpg", "sh_main.png", "sh_emo.png", "sh_boy.png", "sh_ham.png"],
         "st": ["st.jpg"],
         "hap": ["hap.jpg"],
