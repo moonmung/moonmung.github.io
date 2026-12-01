@@ -37,6 +37,39 @@
     videos.forEach((v) => vo.observe(v));
   }
 
+  // 디자인 작품 갤러리: 이전/다음 버튼과 장수 표시 (한 장뿐이면 버튼 없음)
+  document.querySelectorAll('[data-gallery]').forEach((g) => {
+    const track = g.querySelector('.g-track');
+    const n = track.children.length;
+    if (n < 2) return;
+    const ui = document.createElement('div');
+    ui.className = 'g-ui';
+    ui.innerHTML = '<button type="button" class="g-prev" aria-label="이전 이미지">←</button>' +
+      `<span class="g-count mono">1 / ${n}</span>` +
+      '<button type="button" class="g-next" aria-label="다음 이미지">→</button>';
+    g.appendChild(ui);
+    const prev = ui.querySelector('.g-prev'), next = ui.querySelector('.g-next'), count = ui.querySelector('.g-count');
+    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    const update = () => {
+      const i = index();
+      count.textContent = `${i + 1} / ${n}`;
+      prev.disabled = i === 0;
+      next.disabled = i === n - 1;
+    };
+    const go = (d) => {
+      const i = Math.max(0, Math.min(n - 1, index() + d));
+      const img = track.children[i].querySelector('img');
+      if (img && img.loading === 'lazy') img.loading = 'eager';
+      track.scrollTo({ left: i * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    prev.addEventListener('click', (e) => { e.stopPropagation(); go(-1); });
+    next.addEventListener('click', (e) => { e.stopPropagation(); go(1); });
+    ui.addEventListener('click', (e) => e.stopPropagation());
+    let t;
+    track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(update, 60); }, { passive: true });
+    update();
+  });
+
   // 확대 보기
   const box = document.createElement('div');
   box.className = 'lightbox';

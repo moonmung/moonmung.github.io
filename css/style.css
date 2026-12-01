@@ -113,12 +113,29 @@ h1, h2, h3, p { margin: 0; }
 .work-item:nth-child(even) .cover { grid-column: 5 / span 8; grid-row: 1; }
 .work-item:nth-child(even) .info { grid-column: 1 / span 4; grid-row: 1; }
 
-/* ───────── design grid ───────── */
-.design-grid { columns: 3 280px; column-gap: var(--g); }
-.design-grid figure { break-inside: avoid; margin: 0 0 var(--g); }
-.design-grid img { width: 100%; background: var(--paper-2); cursor: zoom-in; }
-.design-grid figcaption { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0 6px; font-size: 13px; }
-.design-grid figcaption .mono { color: var(--muted); font-size: 11px; }
+/* ───────── design (category rows, Work 형식) ───────── */
+.cat + .cat { margin-top: clamp(72px, 10vw, 136px); }
+.cat-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: clamp(24px, 3.5vw, 44px); }
+.cat-head h3 { font-family: var(--mono); font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.design-item .cover { aspect-ratio: 4 / 3; }
+.design-item:hover .cover img { transform: none; }
+.design-item .num { color: var(--muted); }
+.design-item .sub { margin-top: 10px; font-size: 14px; color: var(--muted); }
+.design-item .han { font-weight: 300; color: var(--muted); font-size: 0.6em; letter-spacing: 0; white-space: nowrap; }
+.gallery { position: relative; }
+.g-track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.g-track::-webkit-scrollbar { display: none; }
+.g-track figure { flex: 0 0 100%; height: 100%; margin: 0; scroll-snap-align: start; display: flex; align-items: center; justify-content: center; }
+.g-track img { width: 100%; height: 100%; object-fit: contain; }
+.g-ui {
+  position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 4px;
+  background: rgba(17, 17, 17, .78); color: #fff; border-radius: 999px; padding: 4px;
+}
+.g-ui button { width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent; color: #fff; font-size: 15px; cursor: pointer; }
+.g-ui button:hover:not(:disabled) { background: rgba(255, 255, 255, .16); }
+.g-ui button:disabled { opacity: .35; cursor: default; }
+.g-ui .g-count { min-width: 44px; text-align: center; font-size: 11px; }
+
 
 /* ───────── about / contact ───────── */
 .about { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g); }

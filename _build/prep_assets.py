@@ -25,6 +25,21 @@ YM_FINAL = YM / "실제앱_최종(1118_develop)"
 FFMPEG = sys.argv[1] if len(sys.argv) > 1 else "ffmpeg"
 
 
+def design_img(src: Path, dst: str, box: int = 1600, quality: int = 82):
+    out = OUT / dst
+    out.parent.mkdir(parents=True, exist_ok=True)
+    im = Image.open(src)
+    if im.mode in ("RGBA", "LA", "P"):
+        im = im.convert("RGBA")
+        bg = Image.new("RGB", im.size, (245, 245, 243))
+        bg.paste(im, mask=im.split()[3])
+        im = bg
+    else:
+        im = im.convert("RGB")
+    im.thumbnail((box, box), Image.LANCZOS)
+    im.save(out, "JPEG", quality=quality, optimize=True, progressive=True)
+
+
 def img(src: Path, dst: str, width: int, quality: int = 82):
     out = OUT / dst
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -143,9 +158,19 @@ def main():
     # ── About ──
     img(DESIGN / "profile.jpg", "about/profile.jpg", 413, 86)
 
-    # ── Design ──
-    for name in ["st", "kda_spread", "mg_main", "yj_open", "himo_1", "sh_panel", "tag_ring"]:
-        img(DESIGN / f"{name}.jpg", f"design/{name}.jpg", 1600, 80)
+    # ── Design ── (작품별 갤러리, 긴 변 1600px, 투명 PNG는 갤러리 배경색 위에 합성)
+    design_sets = {
+        "mg": ["mg_main.jpg", "mg_honey.jpg", "mg_wasabi.jpg", "mg_mix.jpg", "mg_board.jpg"],
+        "yj": ["yj_open.jpg", "yj_lantern.jpg", "yj_fill.jpg", "yj_on.jpg", "yj_tea.jpg", "yj_close.jpg", "yj_board.jpg"],
+        "sh": ["sh_panel.jpg", "sh_main.png", "sh_emo.png", "sh_boy.png", "sh_ham.png"],
+        "st": ["st.jpg"],
+        "kda": ["kda_spread.jpg", "kda_ahri.png", "kda_akali.png", "kda_evelynn.png", "kda_kaisa.png"],
+        "tag": ["tag_money.jpg", "tag_ring.jpg"],
+        "himo": ["himo_1.jpg", "himo_2.jpg"],
+    }
+    for files in design_sets.values():
+        for name in files:
+            design_img(DESIGN / name, f"design/{Path(name).stem}.jpg")
 
     total = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"assets: {sum(1 for f in OUT.rglob('*') if f.is_file())} files, {total / 1e6:.1f} MB")
