@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>향해 — 김재성 포트폴리오</title>
+  <meta name="description" content="향수라는 넓은 바다에서 다음 향수를 향해. 국내 인기 향수 200개를 바다 위 부표로 띄운 3D 향 지도.">
+  <meta property="og:image" content="../assets/hh/main.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E2%80%94%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="t-hh">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../">김재성 <span>— Designer who builds</span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="../#work" aria-current="page">Work</a>
+        <a href="../#design">Design</a>
+        <a href="../#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero wrap">
+      <span class="num mono">02 — 3D Web</span>
+      <h1>향해</h1>
+      <p class="one">향수라는 넓은 바다에서, 내 말로 다음 향수를 찾아 떠나는 향 지도 탐색 서비스. 이름은 향(香)과 항해(航海), 그리고 ‘~를 향해’를 겹친 말입니다.</p>
+      <div class="meta">
+        <div><span class="mono">Stack</span><span>React · three.js</span></div>
+        <div><span class="mono">Role</span><span>3D 연출 · 프론트엔드</span></div>
+        <div><span class="mono">Year</span><span>2026</span></div>
+        <div><span class="mono">Type</span><span>SSAFY 특화 프로젝트</span></div>
+      </div>
+    </section>
+
+    <div class="bleed">
+      <video data-autoplay autoplay muted loop playsinline preload="metadata" poster="../assets/hh/main.jpg" aria-label="노을 지는 바다를 항해하는 메인 화면 영상">
+        <source src="../assets/hh/v_sail.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Problem</span>
+        <h2>향을 찾는 언어가 없다</h2>
+        <ul>
+          <li>대부분의 향수 플랫폼은 <b>브랜드 · 노트 · 향조</b> 세 가지로만 검색할 수 있습니다.</li>
+          <li>폼 응답 155건에서 불편 사유 1위는 <b>“노트 설명을 읽어도 어떤 향인지 모르겠다”(약 35%)</b>였습니다.</li>
+          <li>국내외 향수 서비스 15곳 중 느낌 · 상황 같은 <b>사용자의 언어로 찾을 수 있는 곳은 1곳</b>뿐이었습니다.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Why the sea</span>
+        <h2>칸막이 대신 번짐 — 좌표는 있지만 경계는 없는 바다</h2>
+        <p>플로럴과 프루티 사이, 우디와 앰버 사이에는 칸막이가 아니라 번짐이 있습니다. 목적지를 입력하는 검색창보다, 익숙한 향수 하나에서 출발해 주변 해역으로 흘러가 보는 항해가 취향을 발견하는 경험에 맞았습니다.</p>
+        <ul>
+          <li><b>바다</b> — 향의 지도. 향수 200개를 어코드 · 노트 유사도로 계산해 UMAP으로 2차원에 배치</li>
+          <li><b>부표</b> — 향수 한 병. 누르면 닮은 향수들이 선으로 이어집니다</li>
+          <li><b>배</b> — 사용자의 시점. 취향 테스트 결과와 가장 가까운 향수 옆에서 첫 항해 시작</li>
+          <li><b>아홉 해역</b> — 플로럴 · 프루티 · 우디 · 그린 · 시트러스 · 아쿠아 · 앰버 · 구르망 · 머스크</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Design → Build</span>
+        <h2>파동 단계를 한 겹씩 쌓아 만든 바다</h2>
+        <p>노이즈가 아니라 실제 파동방정식을 GPU 핑퐁 렌더타깃으로 풀었습니다. 평면 → 코사인파 → 거스너파 → 색 · 빛 · 흰 거품 셰이더 레이어를 차례로 쌓아 바다를 완성했습니다.</p>
+      </div>
+      <figure class="media zoomable reveal"><img src="../assets/hh/steps.jpg" alt="빈 화면부터 노을까지 바다 표현 9단계" loading="lazy" width="1920" height="1108"><figcaption>빈 화면 → 그리드 → 파도 → 거스너파 → 색 → 빛 → 거품 → 완성 → 노을</figcaption></figure>
+      <div class="grid-2 reveal" style="margin-top: var(--g)">
+        <figure class="media">
+          <video data-autoplay muted loop playsinline preload="none" poster="../assets/hh/v_waves.jpg" aria-label="코사인파, 거스너파, 셰이더 단계 영상">
+            <source src="../assets/hh/v_waves.mp4" type="video/mp4">
+          </video>
+          <figcaption>코사인파 → 거스너파 → 셰이더</figcaption>
+        </figure>
+        <figure class="media zoomable"><img src="../assets/hh/sunset.jpg" alt="완성된 노을 바다" loading="lazy" width="1920" height="1080"><figcaption>완성 · 노을 바다</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Interaction</span>
+        <h2>부표를 누르면</h2>
+        <p>배가 그 향수 곁으로 다가가고, 카드가 열리며 닮은 향수 12개가 깊이를 두고 선으로 이어집니다.</p>
+      </div>
+      <figure class="media reveal">
+        <video data-autoplay muted loop playsinline preload="none" poster="../assets/hh/v_buoy.jpg" aria-label="부표 클릭 연출 영상">
+          <source src="../assets/hh/v_buoy.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <div class="grid-4 reveal" style="margin-top: var(--g)">
+        <figure class="media zoomable"><img src="../assets/hh/buoy_06s.jpg" alt="부표 클릭 후 0.6초" loading="lazy" width="1280" height="720"><figcaption>0.6s</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/buoy_2s.jpg" alt="부표 클릭 후 2초" loading="lazy" width="1280" height="720"><figcaption>2s</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/buoy_4s.jpg" alt="부표 클릭 후 4초" loading="lazy" width="1280" height="720"><figcaption>4s</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/buoy_7s.jpg" alt="부표 클릭 후 7초" loading="lazy" width="1280" height="720"><figcaption>7s</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Zones</span>
+        <h2>해역에 도착하면 — 좌우 윙 3층 멀티플레인</h2>
+        <p>해역에 들어서면 그 향조의 재료가 좌우에서 근경 · 중경 · 원경 3층으로 차례로 올라옵니다. 층마다 마우스에 다르게 반응해 공간감을 만들고, 등장 순서는 좌중 → 우중 → 좌뒤 → 우뒤 → 좌앞 → 우앞입니다. 9향조 × 6판 = 54장.</p>
+      </div>
+      <figure class="media reveal">
+        <video data-autoplay muted loop playsinline preload="none" poster="../assets/hh/v_zones.jpg" aria-label="플로럴, 아쿠아, 우디, 구르망 해역으로 이동하는 영상">
+          <source src="../assets/hh/v_zones.mp4" type="video/mp4">
+        </video>
+        <figcaption>플로럴 → 아쿠아 → 우디 → 구르망 해역</figcaption>
+      </figure>
+      <div class="grid-3 reveal" style="margin-top: var(--g)">
+        <figure class="media zoomable"><img src="../assets/hh/z_floral.jpg" alt="플로럴 해역" loading="lazy" width="1280" height="720"><figcaption>Floral</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_fruity.jpg" alt="프루티 해역" loading="lazy" width="1280" height="720"><figcaption>Fruity</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_woody.jpg" alt="우디 해역" loading="lazy" width="1280" height="720"><figcaption>Woody</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_green.jpg" alt="그린 해역" loading="lazy" width="1280" height="720"><figcaption>Green</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_citrus.jpg" alt="시트러스 해역" loading="lazy" width="1280" height="720"><figcaption>Citrus</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_aquatic.jpg" alt="아쿠아 해역" loading="lazy" width="1280" height="720"><figcaption>Aquatic</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_amber.jpg" alt="앰버 해역" loading="lazy" width="1280" height="720"><figcaption>Amber</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_gourmand.jpg" alt="구르망 해역" loading="lazy" width="1280" height="720"><figcaption>Gourmand</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hh/z_musk.jpg" alt="머스크 해역" loading="lazy" width="1280" height="720"><figcaption>Musk</figcaption></figure>
+      </div>
+      <figure class="media zoomable reveal" style="margin-top: var(--g)"><img src="../assets/hh/wings_sheet.jpg" alt="향조 9종의 좌우 3층 소스 54장" loading="lazy" width="1800" height="1800"><figcaption>향조 9종 × 좌우 3층 소스 54장</figcaption></figure>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Night</span>
+        <h2>야간 모드</h2>
+        <p>기본은 노을 지는 저녁 바다이고, 야간 모드도 있습니다.</p>
+      </div>
+      <figure class="media zoomable reveal"><img src="../assets/hh/night.jpg" alt="야간 모드 바다" loading="lazy" width="1920" height="1080"></figure>
+    </section>
+
+    <div class="wrap">
+      <a class="next t-ym" href="yamu.html">
+        <span class="mono">Next — 03 App</span>
+        <h2>YAMU <span class="arr">→</span></h2>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap"><span>© 2026 김재성</span><a class="mono" href="../">← Index</a></div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>

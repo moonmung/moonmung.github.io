@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hello, world — 김재성 포트폴리오</title>
+  <meta name="description" content="개발자가 만든 프로젝트를 다시 세상에 비추는 커뮤니티. 스크롤 히어로 랜딩과 GitHub 초원 캔버스.">
+  <meta property="og:image" content="../assets/hw/hero.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E2%80%94%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="t-hw">
+  <header class="site-head">
+    <div class="wrap">
+      <a class="brand" href="../">김재성 <span>— Designer who builds</span></a>
+      <nav class="nav" aria-label="주요 메뉴">
+        <a href="../#work" aria-current="page">Work</a>
+        <a href="../#design">Design</a>
+        <a href="../#about">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="p-hero wrap">
+      <span class="num mono">01 — Web</span>
+      <h1>hello, world</h1>
+      <p class="one">개발자가 만든 프로젝트를 다시 세상에 비추는 커뮤니티. 스크롤에 따라 버려진 큐브가 풀로 덮이고 다시 빛나는 히어로 랜딩.</p>
+      <div class="meta">
+        <div><span class="mono">Stack</span><span>React · Vite</span></div>
+        <div><span class="mono">Role</span><span>디자인 · 프론트엔드</span></div>
+        <div><span class="mono">Year</span><span>2026</span></div>
+        <div><span class="mono">Type</span><span>SSAFY 공통 프로젝트</span></div>
+      </div>
+    </section>
+
+    <div class="bleed">
+      <video data-autoplay autoplay muted loop playsinline preload="metadata" poster="../assets/hw/hero.jpg" aria-label="히어로 랜딩 스크롤 시퀀스 영상">
+        <source src="../assets/hw/v_hero.mp4" type="video/mp4">
+      </video>
+    </div>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Design → Build</span>
+        <h2>큐브 콘셉트 시안을 스크롤 이미지 시퀀스로 구현</h2>
+        <p>큐브 → 풀이 자라남 → 빛나는 큐브 → hello, world 로고. 스크롤 단계마다 장면이 이어집니다.</p>
+      </div>
+      <div class="grid-2 reveal">
+        <figure class="media zoomable"><img src="../assets/hw/concept.jpg" alt="큐브 콘셉트 시안" loading="lazy" width="1536" height="1024"><figcaption>Design · 콘셉트 시안</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/hero.jpg" alt="웹 히어로 랜딩" loading="lazy" width="1920" height="1080"><figcaption>Build · 웹 히어로 랜딩</figcaption></figure>
+      </div>
+      <div class="grid-4 reveal" style="margin-top: var(--g)">
+        <figure class="media zoomable"><img src="../assets/hw/h0.jpg" alt="스크롤 시퀀스 1단계" loading="lazy" width="1920" height="1080"><figcaption>01</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/h3.jpg" alt="스크롤 시퀀스 2단계" loading="lazy" width="1920" height="1080"><figcaption>02</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/h6.jpg" alt="스크롤 시퀀스 3단계" loading="lazy" width="1920" height="1080"><figcaption>03</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/h12.jpg" alt="스크롤 시퀀스 4단계" loading="lazy" width="1920" height="1080"><figcaption>04</figcaption></figure>
+      </div>
+      <figure class="media zoomable reveal" style="margin-top: var(--g)"><img src="../assets/hw/story.jpg" alt="히어로 랜딩 스토리 흐름" loading="lazy" width="1920" height="640"></figure>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Canvas</span>
+        <h2>GitHub 초원</h2>
+        <p>커밋 수를 식물의 개수 · 키 · 밀도로 바꿔 그리는 프로필 캔버스. 라이트 · 다크 두 벌을 만들었고, 같은 데이터를 잔디 그리드로도 볼 수 있습니다.</p>
+        <ul><li><b>Tech</b> — Canvas 2D · SVG 아틀라스</li></ul>
+      </div>
+      <figure class="media reveal">
+        <video data-autoplay muted loop playsinline preload="none" poster="../assets/hw/meadow_l.jpg" aria-label="초원이 자라는 애니메이션과 잔디/초원 전환">
+          <source src="../assets/hw/v_meadow.mp4" type="video/mp4">
+        </video>
+        <figcaption>초원이 자라는 애니메이션과 잔디 / 초원 전환</figcaption>
+      </figure>
+      <div class="grid-2 reveal" style="margin-top: var(--g)">
+        <figure class="media zoomable"><img src="../assets/hw/meadow_l.jpg" alt="초원 캔버스 라이트" loading="lazy" width="1704" height="501"><figcaption>Light</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/meadow_d.jpg" alt="초원 캔버스 다크" loading="lazy" width="1704" height="501"><figcaption>Dark</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Login</span>
+        <h2>로그인 화면의 3D 큐브</h2>
+        <p>히어로의 큐브를 로그인 화면까지 이어 three.js로 띄웠습니다.</p>
+      </div>
+      <div class="grid-2 reveal">
+        <figure class="media">
+          <video data-autoplay muted loop playsinline preload="none" poster="../assets/hw/v_cube.jpg" aria-label="로그인 화면 3D 큐브 영상">
+            <source src="../assets/hw/v_cube.mp4" type="video/mp4">
+          </video>
+          <figcaption>three.js 큐브</figcaption>
+        </figure>
+        <figure class="media zoomable"><img src="../assets/hw/login.jpg" alt="로그인 화면" loading="lazy" width="1920" height="1080"><figcaption>로그인</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Screens</span>
+        <h2>커뮤니티 화면</h2>
+      </div>
+      <div class="grid-2 reveal">
+        <figure class="media zoomable"><img src="../assets/hw/feed.jpg" alt="피드" loading="lazy" width="1600" height="900"><figcaption>피드</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/profile.jpg" alt="프로필" loading="lazy" width="1600" height="900"><figcaption>프로필</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/post.jpg" alt="게시글 상세" loading="lazy" width="1600" height="900"><figcaption>게시글 상세</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/chat.jpg" alt="채팅 (다크)" loading="lazy" width="1600" height="900"><figcaption>채팅 · Dark</figcaption></figure>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <a class="next t-hh" href="hyanghae.html">
+        <span class="mono">Next — 02 3D Web</span>
+        <h2>향해 <span class="arr">→</span></h2>
+      </a>
+    </div>
+  </main>
+
+  <footer class="site-foot">
+    <div class="wrap"><span>© 2026 김재성</span><a class="mono" href="../">← Index</a></div>
+  </footer>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
