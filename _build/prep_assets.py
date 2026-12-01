@@ -127,7 +127,6 @@ def main():
     img(HH / "스크린샷" / "4_메인_야간모드" / "메인_야간_4K_클린.png", "hh/night.jpg", 1920)
     for t in ["0.6s", "2s", "4s", "7s"]:
         img(HH / "스크린샷" / "2_부표클릭_연출" / f"02_부표클릭_{t}.png", f"hh/buoy_{t.replace('.', '')}.jpg", 1280, 80)
-    img(HH / "좌우윙_원본소스" / "향조9종_좌우3층_한눈에.png", "hh/wings_sheet.jpg", 1920)
     hv = HH / "영상"
     video(hv / "01_메인바다_항해.mp4", "hh/v_sail.mp4", 1280, 30)
     video(hv / "02_부표클릭_연출.mp4", "hh/v_buoy.mp4", 1280, 30)
