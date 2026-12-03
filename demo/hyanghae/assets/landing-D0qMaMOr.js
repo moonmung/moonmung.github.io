@@ -227,7 +227,7 @@ uniform float uGerstner;
 //   정점당 초월함수 : 오늘 52 → 60 (+15%). 안 합치면 80 (+54%) 이다.
 //   (문서 8-1 : 16대역까지는 측정 잡음 아래. 60회 ≈ 13.9대역이라 그 구간 안이다)
 // ⚠ 호출부는 **이 함수를 쓴다.** 아래 swellH / swellG 래퍼는 각각 전체를 다시 돈다
-// ⭐ oGS = **너울(lo) 대역만의 기울기** (2026-09-29, S15P21E203-448). oG 를 만들며 어차피 거치는 중간값이라 삼각함수가 늘지 않는다.
+// ⭐ oGS = **너울(lo) 대역만의 기울기** (2026-09-29). oG 를 만들며 어차피 거치는 중간값이라 삼각함수가 늘지 않는다.
 //   물의 마루선 판정(water.js dirf · pw)이 이걸 쓴다 — 잔물결이 섞인 oG 로 fwidth 를 재면 띠 끝이 삼각형마다 튀어
 //   마루 위에 격자 모양(쐐기 · 빗살 · 고리)이 선다 (불변식 13-1 의 ⭐ 주석)
 void swellHGS(vec2 p, float detail, vec4 e, out float oH, out vec2 oG, out vec2 oGS){
@@ -465,7 +465,7 @@ uniform vec3 uHorGlowGeo; // 지평선 빛띠 : x = 바다 끝의 고도(sin) ·
 //   CLAUDE.md 가 한 층을 죽였다고 적어 둔 바로 그 함정). 이름을 나눈 이유는 둘이다 :
 //   ① SKY_GLSL 은 WATER_FRAG 에서 hash2 **앞에** 끼어든다 — GLSL 은 선언이 먼저라 못 부른다.
 //   ② 같은 이름으로 두면 재정의 오류다.
-// ⚠⚠⚠ **꼭짓점을 정수로 섞는다 — fract(sin(x) * 43758.5453) 으로 되돌리지 않는다** (2026-09-25, S15P21E203-432).
+// ⚠⚠⚠ **꼭짓점을 정수로 섞는다 — fract(sin(x) * 43758.5453) 으로 되돌리지 않는다** (2026-09-25).
 //   사용자 : *"향수 부표를 눌려 카메라 시점이 하늘을 더 바라보게 되었을때 날카로운 마름모꼴 현상"*.
 //   그 해시는 인자 끝자리(1 ulp)만 달라도 값이 통째로 바뀐다 — 인자가 수천이라 끝자리가 1e-4 이고, ×43758 이 그것을 수만 배로 키운다.
 //   실측 (ANGLE · D3D11) : 이웃한 두 칸이 **같이 쓰는 꼭짓점**을 서로 다른 값으로 읽어 결이 격자선을 따라 끊겼다
@@ -528,7 +528,7 @@ vec3 skyColor(vec3 d, vec3 sunDir, float clouds){
   float s = max(dot(d, sunDir), 0.0);
   col += uSkySun * (uSkyTune.y * pow(s, ${Jn(qn.broadK)})
                      + ${Jn(qn.tightA)} * pow(s, ${Jn(qn.tightK)}));
-  // ⭐ 지평선 빛띠 (2026-09-26, S15P21E203-435) — **바다가 다 녹는 자리 바로 위가 가장 밝고** 위로 옅어진다.
+  // ⭐ 지평선 빛띠 (2026-09-26) — **바다가 다 녹는 자리 바로 위가 가장 밝고** 위로 옅어진다.
   //   해가 화면 위 바깥(고도 14.4°)이라 넓은 무리가 위쪽 하늘만 밝혀, 하늘이 바다 쪽으로 갈수록 오히려 어두웠다 (210 → 199).
   //   ⚠ 먼 바다가 녹아드는 색도 이 함수다 — 녹는 거리의 뒤쪽(glowRise)부터 차올라 바다가 빛띠로 녹는다 (선이 안 생긴다)
   //   ⚠ 구름 앞에 둔다 — 구름이 빛띠까지 같이 누른다 (태양 로브와 같은 까닭)
@@ -568,7 +568,7 @@ varying vec4 vProj;
 // ⚠ 삼각형 한 변이 0.215 인데 포락선의 최단 파장이 10.5 라, 선형 보간 오차가 0.1% 아래다 —
 //   프래그먼트에서 sin 을 다시 돌 이유가 없다
 varying float vEnv;
-// ⭐ 마루선 판정 전용 기울기 (2026-09-29, S15P21E203-448) — 너울(lo) 대역 + 시뮬. **잔물결이 없다.**
+// ⭐ 마루선 판정 전용 기울기 (2026-09-29) — 너울(lo) 대역 + 시뮬. **잔물결이 없다.**
 //   vGradW 는 잔물결까지 담아 한 파장에 정점이 5.6~7.9개뿐이라, 그걸로 잰 fwidth(dirf) 가 삼각형마다 튀었다 (프래그먼트 dirf 주석)
 varying vec2 vGradS;
 void main(){
@@ -628,7 +628,7 @@ uniform vec4 uMicroD0, uMicroD1, uMicroD2, uMicroD3, uMicroD4;
 uniform float uEnvMicro;
 uniform vec3 uLightDir3;
 uniform float uSpecAmt, uGlitter, uGlitOct2;
-// 태양 반짝임 (HDR, S15P21E203-435) : 세기 · HDR 배율 / 로브 (가까이, 멀리) / 알갱이 → 빛길 거리 / 심의 색으로 가는 세기 구간
+// 태양 반짝임 (HDR) : 세기 · HDR 배율 / 로브 (가까이, 멀리) / 알갱이 → 빛길 거리 / 심의 색으로 가는 세기 구간
 uniform float uGlintAmt, uGlintHot, uGlintFarK;
 uniform vec2 uGlintShine, uGlintDist, uGlintWhite;
 uniform vec3 uGlintCore;
@@ -719,7 +719,7 @@ varying vec2 vUv; varying vec3 vW; varying vec2 vGradW; varying float vDetail;
 varying vec2 vMat;
 varying vec4 vProj;
 varying float vEnv;          // 군 포락선의 너울 배율 (정점에서 보간)
-varying vec2 vGradS;         // 마루선 판정 전용 기울기 — 너울 + 시뮬, 잔물결 없음 (정점 셰이더 주석 · S15P21E203-448)
+varying vec2 vGradS;         // 마루선 판정 전용 기울기 — 너울 + 시뮬, 잔물결 없음 (정점 셰이더 주석)
 
 // 격자점 하나당 고정 난수 2개 (-0.5 ~ 0.5). 반짝임 노이즈의 재료다
 vec2 hash2(vec2 c){
@@ -1139,7 +1139,7 @@ void main(){
     c = mix(c, min(c, uShadowCol), shK * vDetail);
   }
 
-  // ── 배 그림자 ② — 해 쪽 주광의 실제 그림자 (2026-09-27, S15P21E203-435 · 역광 '중간안' 4단계) ─────────
+  // ── 배 그림자 ② — 해 쪽 주광의 실제 그림자 (2026-09-27, 역광 '중간안' 4단계) ─────────
   // 위 ①은 선체 발자국 하나(타원)라 돛대 · 돛이 드리우는 그림자가 없다. 해가 14° 로 낮아 그 그림자가 길다 —
   //   돛대 끝(9 월드)의 그림자는 배에서 34 월드 떨어져 떨어진다. 배는 이미 그 빛의 그림자 맵(main.js sunLight · 1024²)을
   //   매 프레임 그리므로, 물은 **그 맵을 읽기만** 한다 — 렌더 패스도 텍스처도 늘지 않는다.
@@ -1401,7 +1401,7 @@ void main(){
   // 너울 진행 방향으로 투영한 기울기의 **방향**. −1 = 내려가는 면, +1 = 올라가는 면.
   // 0 을 지나는 자리가 능선(또는 골)이다.
   // ⚠ 정규화 **전** 값을 따로 남긴다 — 아래 거품의 앞뒤 창이 이걸 쓴다 (비용 0, 같은 dot).
-  // ⭐⭐ **너울만의 기울기(vGradS)로 잰다** (2026-09-29, S15P21E203-448). 예전에는 잔물결까지 든 vGradW 였다.
+  // ⭐⭐ **너울만의 기울기(vGradS)로 잰다** (2026-09-29). 예전에는 잔물결까지 든 vGradW 였다.
   //   띠 폭은 pw 의 배수다 (무리 135배 · 이음매 21.6배 · 발광 162배). 그런데 기울기는 정점에서만 계산되고
   //   삼각형 안에서 선형 보간되므로 fwidth(dirf) 가 **삼각형마다 거의 상수이고 모서리에서 뛴다.**
   //   잔물결(λ 1.2~1.7 · 한 파장에 정점 5.6~7.9개)은 마루 근처에서 기울기 방향을 약 30도씩 흔들어
@@ -1412,7 +1412,7 @@ void main(){
   //   모두 '능선이 어디냐' 를 마루선과 **같은 식**으로 봐야 하는 층이다 (불변식 13-2)
   float slopeS = length(vGradS);
   float sdir = dot(vGradS, uSwellDir);
-  // ⭐ 분모에 바닥(uCrestEps)을 둔다 (S15P21E203-448) — 방향코사인은 기울기 0 인 점에서 정의되지 않아 두 마루가 만나는 자리에
+  // ⭐ 분모에 바닥(uCrestEps)을 둔다 — 방향코사인은 기울기 0 인 점에서 정의되지 않아 두 마루가 만나는 자리에
   //   선 · 앞뒤 색이 한 점으로 모여 뾰족한 **꼭지점**이 섰다 (params.crestEps 주석). 보통의 마루(기울기 ≫ ε)는 그대로다
   // ⚠ uCrestEps 0 이면 예전 식 그대로 (0 기울기 가드 포함)
   float dirf = (uCrestEps > 0.0 || slopeS > 1e-4) ? sdir / sqrt(slopeS * slopeS + uCrestEps * uCrestEps) : 0.0;
@@ -2282,7 +2282,7 @@ void main(){
   if (uDebug > 0) {
     vec3 dc = vec3(0.0);
     float fmD = smoothstep(uFoamLo, uFoamHi2, texture2D(uH, vUv).w);
-    // ⚠ 본 경로의 dirf 그대로다 (너울 기울기 · 분모 바닥) — 보기가 실제 마루선을 재현해야 한다 (S15P21E203-448)
+    // ⚠ 본 경로의 dirf 그대로다 (너울 기울기 · 분모 바닥) — 보기가 실제 마루선을 재현해야 한다
     float dirD = dirf;
     if (uDebug == 1) {            // 노멀 : 면이 어디를 향하나
       vec3 Nn = normalize(vec3(-vGradW.x * 6.0, 1.0, -vGradW.y * 6.0));
@@ -2450,7 +2450,7 @@ void main(){
     c = mix(c, uToneCol, g * g * uToneAmt);
   }
 
-  // ── 태양 반짝임 (HDR, 2026-09-25 · S15P21E203-435) — params.js 의 glint 묶음 주석
+  // ── 태양 반짝임 (HDR, 2026-09-25) — params.js 의 glint 묶음 주석
   // ⚠ 섞지 않고 **더한다** — 위 정반사(mix → uApex)는 금빛에서 멈추는 칠이라 빛이 못 된다 (화면 최댓값 1.16 · 블룸 문턱 1.40)
   // ⚠ 톤 그라데이션 **뒤**다 — 그 층은 물의 몸을 누르는 붓질이고, 빛까지 누르면 근경의 윤슬이 죽는다
   // ⚠ 가까이는 반짝임 법선(Ns — glitter 노이즈 포함), 멀리는 너울 법선만 — 원경에서 노이즈 알갱이가 화소 밑으로 내려가면
