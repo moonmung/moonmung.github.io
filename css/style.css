@@ -553,3 +553,60 @@ h1, h2, h3, p { margin: 0; }
   .wf.in { animation: none; }
   .hwn-icons button, .hwn-tip { transition: none; }
 }
+
+/* ───────── 향해 Design → Build — 배를 뺀 바다는 코드 · 슬라이더 패널 ───────── */
+.code-sea { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g); margin-top: clamp(64px, 8vw, 112px); padding-top: 18px; border-top: 1px solid var(--ink); }
+.code-sea .k { grid-column: 1 / span 3; color: var(--accent); padding-top: 8px; }
+.code-sea h3 { grid-column: 4 / span 9; margin: 0; font-size: clamp(30px, 4.4vw, 64px); font-weight: 800; letter-spacing: -0.05em; line-height: 1.1; }
+.code-sea > p { grid-column: 4 / span 6; margin-top: 20px; color: var(--ink-2); max-width: 36em; }
+.cs-stats { grid-column: 4 / span 9; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); margin: clamp(28px, 3.5vw, 44px) 0 0; }
+.cs-stats div { border-top: 1px solid var(--line); padding-top: 12px; }
+.cs-stats dt { color: var(--muted); font-size: 11px; }
+.cs-stats dd { margin: 0; }
+.cs-stats dd:not(.s) { margin-top: 8px; font-size: clamp(32px, 3.6vw, 52px); font-weight: 800; letter-spacing: -0.045em; line-height: 1; }
+.cs-stats dd small { margin-left: 4px; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; }
+.cs-stats .s { margin-top: 10px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+
+/* 슬라이더 패널 (js/hh-tune.js) — 어두운 판 위에 묶음별로 작게. 선 = 범위, 점 = 완성 화면의 값 */
+.tune { margin: clamp(28px, 3.5vw, 48px) 0 0; }
+.tune-body { position: relative; padding: clamp(18px, 2.4vw, 30px) clamp(18px, 2.4vw, 30px) 22px; border-radius: 14px; background: #121317; color: #e8e8eb; }
+.tune-top { display: flex; justify-content: space-between; gap: 12px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #26282d; }
+.tune-top .mono { font-size: 11px; color: #7d818b; }
+.tune-top .mono:first-child { color: #cbbdf0; }
+.tune-clip { position: relative; max-height: 500px; overflow: hidden; transition: max-height .7s cubic-bezier(.2, .7, .2, 1); }
+.tune-clip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; background: linear-gradient(rgba(18, 19, 23, 0), #121317 88%); pointer-events: none; transition: opacity .4s; }
+.tune.open .tune-clip::after { opacity: 0; }
+.tune-grid { columns: 172px; column-gap: 26px; }
+.tg { break-inside: avoid; padding-bottom: 18px; }
+.tg header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
+.tg header b { font-size: 11.5px; font-weight: 600; letter-spacing: -0.01em; color: #ececef; }
+.tg header span { font-family: var(--mono); font-size: 10px; color: #6b6f78; }
+.tr { display: grid; grid-template-columns: minmax(0, 1fr) 40px; align-items: center; gap: 8px; height: 14px; }
+.tr span { overflow: hidden; font-family: var(--mono); font-size: 9.5px; color: #8a8e97; white-space: nowrap; text-overflow: ellipsis; }
+.tr i { position: relative; height: 1px; background: #30333a; }
+.tr i::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: var(--v); background: #6f5a99; }
+.tr i::after { content: ""; position: absolute; top: -2px; left: calc(var(--v) - 2.5px); width: 5px; height: 5px; border-radius: 50%; background: #d4c7f2; }
+.tune-more { position: relative; z-index: 1; display: block; margin: 4px auto 0; padding: 8px 16px; border: 1px solid #3a3d44; border-radius: 999px; background: #1b1c21; color: #e8e8eb; font: 600 12.5px/1.2 var(--sans); cursor: pointer; transition: border-color .2s; }
+.tune-more:hover { border-color: #8a6fb8; }
+.tune-more:focus-visible { outline: 2px solid #cbbdf0; outline-offset: 2px; }
+.tune figcaption { padding-top: 10px; font-size: 13px; color: var(--muted); }
+
+@media (max-width: 960px) {
+  .code-sea .k, .code-sea h3, .code-sea > p, .cs-stats { grid-column: 1 / -1; }
+  .code-sea .k { padding-top: 0; }
+}
+@media (max-width: 640px) {
+  /* 좁으면 숫자(왼쪽)와 이름 · 설명(오른쪽)을 한 줄에 */
+  .cs-stats { grid-template-columns: 1fr; gap: 0; }
+  .cs-stats div { display: grid; grid-template-columns: 112px 1fr; column-gap: 12px; align-items: center; padding: 14px 0; }
+  .cs-stats dt { grid-column: 2; grid-row: 1; }
+  .cs-stats dd:not(.s) { grid-column: 1; grid-row: 1 / span 2; margin-top: 0; font-size: 34px; }
+  .cs-stats .s { grid-column: 2; margin-top: 3px; }
+  .tune-grid { columns: 2; column-gap: 16px; }
+  .tune-clip { max-height: 420px; }
+  .tr { grid-template-columns: minmax(0, 1fr) 30px; gap: 6px; }
+  .tune-top .mono:last-child { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tune-clip, .tune-clip::after { transition: none; }
+}
