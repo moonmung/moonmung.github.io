@@ -37,8 +37,8 @@ export const routes = {};
 export function route(name, def) { routes[name] = { graph: 'main', ...def, name }; }
 
 // ── 기기 화면 ──
-/** ui.still — 확인용(?bare) 스크린샷: 애니메이션 없이 끝난 모습으로 */
-export const ui = { vp: null, stackEl: null, bar: null, scale: 1, layers: [], still: new URLSearchParams(location.search).has('bare') };
+/** ui.still — 확인용(?bare) 스크린샷: 애니메이션 없이 끝난 모습으로. ui.noIntro — 반복 재생: 홈 동전 무더기를 다 쌓인 채로 */
+export const ui = { vp: null, stackEl: null, bar: null, scale: 1, layers: [], still: new URLSearchParams(location.search).has('bare'), noIntro: false };
 let stack = [];
 let version = 0;
 /** 가짜 데이터가 바뀌었다고 알림 — 돌아온 화면이 다시 그려짐 */

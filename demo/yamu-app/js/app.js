@@ -8,6 +8,7 @@ results.forEach((r, i) => { if (r.status === 'rejected' && !/Failed to fetch|Can
 
 const params = new URLSearchParams(location.search);
 if (params.has('bare')) document.body.classList.add('bare');
+const clip = params.get('clip');   // ?clip=pay — 포트폴리오에 넣는 반복 재생(js/clip.js)
 const vp = document.getElementById('vp');
 const screen = document.getElementById('screen');
 function fit() {
@@ -21,7 +22,7 @@ fit();
 // 테마
 const themeBtn = document.getElementById('themeBtn');
 let theme = 'light';
-try { theme = params.get('theme') || localStorage.getItem('yamu-app-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
+try { theme = params.get('theme') || (clip ? 'light' : null) || localStorage.getItem('yamu-app-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); } catch {}
 vp.dataset.theme = theme;
 const syncTheme = () => { themeBtn.setAttribute('aria-pressed', vp.dataset.theme === 'dark'); themeBtn.textContent = vp.dataset.theme === 'dark' ? '라이트 모드' : '다크 모드'; };
 themeBtn.addEventListener('click', () => { setTheme(vp.dataset.theme === 'dark' ? 'light' : 'dark'); syncTheme(); });
@@ -37,7 +38,7 @@ onNavigate(s => {
   nowCode.textContent = d.id || '';
   nowName.textContent = d.label || '';
   document.querySelectorAll('#groups button').forEach(b => b.classList.toggle('on', b.dataset.name === d.name));
-  if (d.id) history.replaceState(null, '', location.search + `#${d.id}`);
+  if (d.id && !clip) history.replaceState(null, '', location.search + `#${d.id}`);
 });
 
 // 바로 가기 목록 — 화면 정의의 group · id · label에서 만듭니다
@@ -64,4 +65,5 @@ document.getElementById('resetBtn').addEventListener('click', () => { history.re
 // 시작 화면 — 주소에 #F-01처럼 번호가 있으면 그 화면부터
 const hash = decodeURIComponent(location.hash.slice(1));
 const start = byId().find(d => d.id === hash)?.name || 'home';
-boot(vp, start);
+if (clip) import('./clip.js').then(m => m.runClip(clip, vp));
+else boot(vp, start);

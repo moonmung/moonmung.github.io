@@ -197,6 +197,7 @@ function chartSvg(s, days, g) {
   if (st >= 0) hatch.push([days[st].kind, st, days.length - 1]);
   const hatchSvg = hatch.map(([k, a, b]) => {
     const x0 = Math.max(0, g.x(a) - half), x1 = Math.min(CW, g.x(b) + half);
+    if (x1 <= x0) return '';   // 그래프 밖으로 나간 구간은 그리지 않음
     return `<rect x="${x0}" y="${TOP - 4}" width="${x1 - x0}" height="${BOTTOM - TOP + 4}" fill="url(#${id}-${k === 'NO_DATA' ? 'h1' : 'h2'})"/>`;
   }).join('');
   const hatchLabels = hatch.map(([k, a, b]) => {

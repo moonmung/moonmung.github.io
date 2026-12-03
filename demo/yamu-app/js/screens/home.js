@@ -89,7 +89,7 @@ function fitHero(s) {
 }
 
 /** 동전이 떨어지며 금액이 0부터 오르고, 다 쌓이면 빛이 한 번 훑음 */
-async function startPile(s, animate = !s.state.entered && !ui.still) {
+async function startPile(s, animate = !s.state.entered && !ui.still && !ui.noIntro) {
   const m = await ready();
   if (!s.alive) return;
   const host = s.q('.pile');

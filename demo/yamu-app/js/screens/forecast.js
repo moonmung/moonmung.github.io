@@ -217,7 +217,7 @@ export function mountChart(host, m) {
   if (anim) {
     const rv = host.querySelector('.fc-rv'), t0 = performance.now();
     const ease = p => 1 - Math.pow(1 - p, 3);
-    const step = now => { if (!host.isConnected && now - t0 > 100) return; const p = Math.min(1, (now - t0) / 820); rv.setAttribute('width', (W + 20) * ease(p)); if (p < 1) requestAnimationFrame(step); };
+    const step = now => { if (!host.isConnected && now - t0 > 100) return; const p = Math.max(0, Math.min(1, (now - t0) / 820)); rv.setAttribute('width', (W + 20) * ease(p)); if (p < 1) requestAnimationFrame(step); };
     rv.setAttribute('width', 0);
     requestAnimationFrame(step);
     if (!touched) setTimeout(() => { if (host.isConnected && !touched) host.classList.add('nudge'); }, 820 + 380);
