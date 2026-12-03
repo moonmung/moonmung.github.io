@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GitHub 초원 — hello, world · 김재성 포트폴리오</title>
+  <meta name="description" content="커밋 수를 식물의 개수 · 키 · 밀도로 바꿔 그리는 프로필 캔버스. 마우스로 바람을 일으키고, 길게 눌러 반딧불이를 모아 보세요.">
+  <script>
+    // 임베드(?embed)면 포트폴리오 페이지 안 iframe — 바깥 머리줄 없이 섹션만
+    if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');
+    if (/[?&]theme=dark\b/.test(location.search)) document.documentElement.dataset.theme = 'dark';
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="palette.css">
+  <link rel="stylesheet" href="meadow.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../../work/hello-world.html">hello, world <span>· GitHub 초원</span></a>
+    <a class="back" href="../../work/hello-world.html">포트폴리오로</a>
+  </header>
+
+  <main class="stage">
+    <section class="meadow" aria-label="깃허브 활동">
+      <div class="m-head">
+        <h2>깃허브 활동</h2>
+        <span class="m-sub">LAST 12 MONTHS</span>
+        <span class="m-meta" id="meta"></span>
+        <div class="m-ctrl">
+          <div class="seg" role="group" aria-label="보기 방식">
+            <button type="button" data-view="field" aria-pressed="true">초원</button>
+            <button type="button" data-view="grid" aria-pressed="false">잔디</button>
+          </div>
+          <div class="seg" role="group" aria-label="테마">
+            <button type="button" data-mode="light" aria-pressed="true">라이트</button>
+            <button type="button" data-mode="dark" aria-pressed="false">다크</button>
+          </div>
+          <button type="button" class="replay" id="replay" aria-label="초원 다시 자라기">↻ 다시 자라기</button>
+        </div>
+      </div>
+      <div class="m-box" id="box">
+        <div class="m-ratio"></div>
+        <div class="m-wash" aria-hidden="true"></div>
+        <div class="m-base" aria-hidden="true"></div>
+        <!-- 숨김 defs 호스트 — 엔진이 getBBox로 재고 아틀라스로 굽는 원본 -->
+        <svg id="defs" aria-hidden="true" focusable="false"></svg>
+        <canvas id="field" role="img" aria-label="최근 1년 커밋 활동을 표현한 성장 초원 (예시 데이터)"></canvas>
+        <svg id="grid" viewBox="0 0 1600 340" role="img" aria-label="최근 1년 커밋 활동 잔디 (예시 데이터)" hidden></svg>
+      </div>
+      <p class="m-hint">마우스를 움직이면 바람이 따라 불고, 초원을 꾹 누르면 반딧불이가 모여요 · 잔디로 바꾸면 칸마다 날짜와 커밋 수가 보여요 · 예시 데이터</p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

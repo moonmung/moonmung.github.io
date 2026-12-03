@@ -193,6 +193,9 @@ h1, h2, h3, p { margin: 0; }
 .media { margin: 0; }
 .media img, .media video { width: 100%; background: var(--paper-2); }
 .media figcaption, .cap { font-size: 13px; color: var(--muted); padding-top: 8px; }
+/* 직접 만져 보는 캔버스(iframe) — 높이는 안의 페이지가 { frameH }로 알려 줌. 그 전까지는 대략의 높이 */
+.meadow-frame { display: block; width: 100%; height: calc(min(100vw, 1200px) * .2125 + 150px); border: 0; border-radius: 12px; background: var(--paper-2); }
+.media figcaption a { color: inherit; text-underline-offset: 3px; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g); }

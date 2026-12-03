@@ -100,3 +100,10 @@ window.addEventListener('message', (e) => {
   steps.classList.toggle('live', n >= 0);
   steps.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('on', i === n));
 });
+
+// 안에 든 페이지가 자기 높이를 알려 주면 iframe 높이를 맞춤 — { frameH: px } (GitHub 초원 등)
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || typeof e.data.frameH !== 'number') return;
+  const frame = [...document.querySelectorAll('iframe')].find((f) => f.contentWindow === e.source);
+  if (frame) frame.style.height = `${e.data.frameH}px`;
+});
