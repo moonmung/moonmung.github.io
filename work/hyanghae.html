@@ -38,11 +38,17 @@
       </div>
     </section>
 
-    <div class="bleed">
-      <video data-autoplay autoplay muted loop playsinline preload="metadata" poster="../assets/hh/main.jpg" aria-label="노을 지는 바다를 항해하는 메인 화면 영상">
-        <source src="../assets/hh/v_sail.mp4" type="video/mp4">
-      </video>
-    </div>
+    <!-- 실제 바다 (three.js) — 녹화 영상 대신 데모의 바다 화면을 ?embed 로 띄움. 배까지 올라오기 전에는 같은 구도의 포스터 -->
+    <figure class="bleed sea-live">
+      <div class="sea-box">
+        <picture>
+          <source media="(max-width: 640px)" srcset="../assets/hh/sea_m.jpg" width="750" height="938">
+          <img src="../assets/hh/sea.jpg" alt="" width="1920" height="1080">
+        </picture>
+        <iframe class="sea-frame" src="../demo/hyanghae/landing/?embed" title="향해 바다 — 직접 몰아 보는 three.js 화면"></iframe>
+      </div>
+      <figcaption class="wrap">직접 몰아 보세요 — 바다를 누르면 배가 그쪽으로 가고, 부표를 누르면 향수 카드가 열려요. <span class="kb">키보드 ← → ↑ 로도 몰 수 있어요 </span>(실제 화면 · <a href="../demo/hyanghae/" target="_blank" rel="noopener">전체 데모 ↗</a>)</figcaption>
+    </figure>
 
     <section class="block wrap">
       <div class="block-head reveal">

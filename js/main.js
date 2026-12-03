@@ -101,9 +101,18 @@ window.addEventListener('message', (e) => {
   steps.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('on', i === n));
 });
 
-// 안에 든 페이지가 자기 높이를 알려 주면 iframe 높이를 맞춤 — { frameH: px } (GitHub 초원 등)
+// 안에 든 페이지가 보내는 알림
+//   { frameH: px } — 자기 높이를 알려 주면 iframe 높이를 맞춤 (GitHub 초원 등)
+//   { type: 'pb:boot', stage: 'boat' } — 향해 바다가 배까지 올라오면 포스터를 걷고 실제 화면을 보여 줌
+const seaReady = (frame) => frame.closest('.sea-live')?.classList.add('ready');
 window.addEventListener('message', (e) => {
-  if (e.origin !== location.origin || !e.data || typeof e.data.frameH !== 'number') return;
+  if (e.origin !== location.origin || !e.data) return;
   const frame = [...document.querySelectorAll('iframe')].find((f) => f.contentWindow === e.source);
-  if (frame) frame.style.height = `${e.data.frameH}px`;
+  if (!frame) return;
+  if (typeof e.data.frameH === 'number') frame.style.height = `${e.data.frameH}px`;
+  if (e.data.type === 'pb:boot' && e.data.stage === 'boat') seaReady(frame);
+});
+// 이 스크립트보다 바다가 먼저 떴을 때 (캐시 등)
+document.querySelectorAll('.sea-live iframe').forEach((frame) => {
+  try { if (frame.contentWindow?.PB?.boot?.().stages?.boat) seaReady(frame); } catch { /* 아직 안 열림 */ }
 });

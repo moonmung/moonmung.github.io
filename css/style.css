@@ -200,6 +200,17 @@ h1, h2, h3, p { margin: 0; }
 .media figcaption a { color: inherit; text-underline-offset: 3px; }
 /* 로그인 큐브(iframe) — 옆의 로그인 화면 이미지(16:9)와 같은 높이, 로그인 카드 색 바탕 */
 .cube-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #1c1e22; }
+/* 향해 맨 위 실제 바다 — 포스터 위에 iframe을 겹쳐 두고, 배까지 올라오면(main.js) 서서히 드러냄 */
+.bleed.sea-live { margin-top: 0; margin-bottom: 0; background: none; }
+.sea-box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #d9c3c4; }
+.sea-box img, .sea-frame { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sea-box img { object-fit: cover; }
+.sea-frame { display: block; border: 0; opacity: 0; transition: opacity .9s ease; }
+.sea-live.ready .sea-frame { opacity: 1; }
+.sea-live figcaption { font-size: 13px; color: var(--muted); padding-top: 10px; }
+.sea-live figcaption a { color: inherit; text-underline-offset: 3px; }
+@media (max-width: 640px) { .sea-box { aspect-ratio: 4 / 5; } }
+@media (pointer: coarse) { .sea-live .kb { display: none; } }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g); }
