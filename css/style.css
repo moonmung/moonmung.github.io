@@ -176,6 +176,12 @@ h1, h2, h3, p { margin: 0; }
 .bleed img, .bleed video { width: 100%; }
 
 .block { padding-top: clamp(56px, 8vw, 112px); }
+/* 대표 화면 4장(YAMU) — 흰 바탕에 연한 그림자만 */
+.shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2.4vw, 40px); padding-top: clamp(12px, 2vw, 28px); padding-bottom: clamp(16px, 2.4vw, 32px); }
+.shots img {
+  display: block; width: 100%; height: auto; border-radius: clamp(14px, 1.8vw, 26px); background: #fff; cursor: zoom-in;
+  box-shadow: 0 1px 3px rgba(17, 24, 39, .05), 0 16px 40px -14px rgba(17, 24, 39, .14);
+}
 .block-head { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g); margin-bottom: clamp(24px, 3.5vw, 40px); }
 .block-head .k { grid-column: 1 / span 3; color: var(--accent); padding-top: 8px; }
 .block-head h2 { grid-column: 4 / span 6; font-size: clamp(26px, 3vw, 40px); font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
@@ -274,6 +280,7 @@ h1, h2, h3, p { margin: 0; }
 /* ───────── responsive ───────── */
 @media (max-width: 960px) {
   .clip-block { grid-template-columns: calc((100% - var(--gap)) / 2) 1fr; }
+  .shots { grid-template-columns: repeat(2, 1fr); }
   .steps { grid-template-columns: repeat(3, 1fr); }
   .work-item .cover, .work-item:nth-child(even) .cover { grid-column: 1 / -1; grid-row: auto; }
   .work-item .info, .work-item:nth-child(even) .info { grid-column: 1 / -1; grid-row: auto; padding-top: 12px; }
