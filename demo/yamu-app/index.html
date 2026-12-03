@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YAMU 웹 데모 — 김재성 포트폴리오</title>
+  <meta name="description" content="YAMU 안드로이드 앱을 웹으로 다시 만든 데모. 결제 · 잔고예보 · 이거 사도 될까를 실제 앱처럼 눌러 볼 수 있습니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2300A3E5'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3EY%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/screens.css">
+  <link rel="stylesheet" href="css/forecast.css">
+  <link rel="stylesheet" href="css/payment.css">
+  <link rel="stylesheet" href="css/perf.css">
+  <link rel="stylesheet" href="css/report.css">
+  <link rel="stylesheet" href="css/my.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <style>
+    :root {
+      --ink: #111; --ink-2: #3a3a3a; --muted: #767676; --line: #e2e2e2; --paper: #fff; --paper-2: #f3f5f8; --accent: #2f6bff;
+      --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      /* 휴대폰 화면 너비 — 창 높이에 휴대폰 전체(화면 × 914/412 + 테두리)가 들어오게 */
+      --sw: min(calc((100svh - 130px) * 0.44), calc(100vw - 40px), 400px);
+      --bz: calc(var(--sw) * 0.035);
+      --sr: calc(var(--sw) * 0.06);
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body { background: var(--paper-2); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; word-break: keep-all; letter-spacing: -0.01em; }
+    a { color: inherit; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 20px; background: rgba(255,255,255,.9); border-bottom: 1px solid var(--line); }
+    .top .brand { font-weight: 800; font-size: 15px; text-decoration: none; }
+    .top .brand span { color: var(--muted); font-weight: 500; }
+    .top .back { font-size: 13px; text-decoration: none; padding: 7px 12px; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; white-space: nowrap; }
+    .stage { display: grid; grid-template-columns: auto minmax(260px, 380px); gap: clamp(28px, 5vw, 72px); justify-content: center; align-items: center; padding: 24px 20px 28px; min-height: calc(100svh - 56px); }
+
+    .device { position: relative; padding: var(--bz); border-radius: calc(var(--sr) + var(--bz)); background: #0d0e10;
+      box-shadow: inset 0 0 0 1.5px #3a3d44, inset 0 0 0 calc(var(--bz) * .35) #16171a, 0 30px 60px -24px rgba(16,24,40,.45), 0 8px 18px -8px rgba(16,24,40,.25); }
+    .device > .hw-key { position: absolute; right: calc(var(--bz) * -0.42); width: calc(var(--bz) * 0.5); border-radius: 0 3px 3px 0; background: #1d1f23; }
+    .device > .hw-key.power { top: 22%; height: 9%; } .device > .hw-key.vol { top: 34%; height: 15%; }
+    .screen { position: relative; width: var(--sw); aspect-ratio: 412 / 914; overflow: hidden; border-radius: var(--sr); background: #000; isolation: isolate; }
+    .camera { position: absolute; left: 50%; top: calc(var(--sw) * 12 / 412); width: calc(var(--sw) * 0.026); aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #050506; box-shadow: inset 0 0 0 1px #1d1f24; z-index: 100; pointer-events: none; }
+
+    .panel h1 { font-size: clamp(30px, 3.4vw, 44px); font-weight: 800; letter-spacing: -0.04em; margin: 0 0 6px; color: #00A3E5; }
+    .panel .lead { color: var(--ink-2); line-height: 1.6; margin: 0 0 18px; font-size: 15px; }
+    .now { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; margin-bottom: 12px; }
+    .now .code { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+    .now .name { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .pbtn { font: 600 13px/1 var(--sans); padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; text-decoration: none; }
+    .pbtn:hover { border-color: #c9ced8; }
+    .pbtn[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .tries { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px 6px; margin-bottom: 14px; }
+    .tries button { display: block; width: 100%; text-align: left; font: 500 13.5px/1.45 var(--sans); padding: 9px 10px; border: 0; border-radius: 10px; background: none; color: var(--ink-2); cursor: pointer; }
+    .tries button:hover { background: var(--paper-2); }
+    .tries b { color: var(--ink); font-weight: 700; }
+    .tries .hint { display: block; color: var(--muted); font-size: 12px; }
+    details.jump summary { cursor: pointer; font-size: 13px; font-weight: 700; color: var(--ink-2); padding: 6px 0; }
+    .groups { display: grid; gap: 10px; margin-top: 6px; max-height: 34vh; overflow: auto; padding-right: 4px; }
+    .groups h3 { margin: 0 0 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+    .groups .ids { display: flex; flex-wrap: wrap; gap: 4px; }
+    .groups .ids button { font: 500 12px/1 var(--sans); padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink-2); }
+    .groups .ids button .n { font-family: var(--mono); font-size: 10.5px; color: var(--muted); margin-right: 4px; }
+    .groups .ids button.on { border-color: var(--accent); color: var(--accent); }
+    .panel .help { font-size: 12px; color: var(--muted); line-height: 1.6; margin-top: 14px; }
+    .panel .help kbd { font-family: var(--mono); font-size: 11px; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 4px; background: #fff; }
+    /* 확인용: ?bare — 휴대폰 화면만 412 × 914로(캡처와 1:1 비교) */
+    body.bare { background: #000; }
+    body.bare .top, body.bare .panel, body.bare .camera, body.bare .device > .hw-key { display: none; }
+    body.bare .stage { display: block; padding: 0; min-height: 0; }
+    body.bare .device { padding: 0; border-radius: 0; box-shadow: none; background: none; }
+    body.bare .screen { position: fixed; left: 0; top: 0; width: 412px; border-radius: 0; }
+    @media (max-width: 820px) {
+      :root { --sw: min(calc(100vw - 40px), 400px); }
+      .stage { grid-template-columns: 1fr; justify-items: center; gap: 24px; padding-top: 18px; }
+      .panel { width: 100%; max-width: 440px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../../work/yamu.html">YAMU <span>· 웹 데모</span></a>
+    <a class="back" href="../../work/yamu.html">포트폴리오로</a>
+  </header>
+  <main class="stage">
+    <div class="device">
+      <span class="hw-key power" aria-hidden="true"></span><span class="hw-key vol" aria-hidden="true"></span>
+      <div class="screen" id="screen"><div class="vp" id="vp" data-theme="light"></div><span class="camera" aria-hidden="true"></span></div>
+    </div>
+    <aside class="panel">
+      <h1>YAMU</h1>
+      <p class="lead">안드로이드 앱을 웹으로 다시 만든 데모입니다. 캡처를 넘기는 대신 화면이 실제로 움직여요. 스크롤 · 키패드 · 결제 · 잔고 계산이 모두 가짜 데이터로 돌아갑니다.</p>
+      <div class="now"><div class="code" id="nowCode">H-01</div><div class="name" id="nowName">홈</div></div>
+      <div class="controls">
+        <button class="pbtn" id="themeBtn" aria-pressed="false">다크 모드</button>
+        <button class="pbtn" id="resetBtn">처음 상태로</button>
+        <a class="pbtn" href="../yamu/index.html">캡처 프로토타입</a>
+      </div>
+      <div class="tries" id="tries">
+        <button data-try="pay"><b>결제해 보기</b><span class="hint">가운데 결제 버튼 → 간편 비밀번호 135790 → 3초 뒤 가맹점이 코드를 읽어요</span></button>
+        <button data-try="buy"><b>이거 사도 될까</b><span class="hint">400,000원을 넣으면 월급 전 잔액이 -375,000원까지 떨어지는 게 보여요. 카드 · 할부 · 날짜를 바꾸면 다시 계산해요</span></button>
+        <button data-try="forecast"><b>잔고예보 보기</b><span class="hint">월급날까지 하루하루 잔액과 예정 지출</span></button>
+        <button data-try="start"><b>가입부터 시작</b><span class="hint">휴대폰 01012345678(인증번호는 저절로 채워져요) · 1원 인증 1004 · 카드 9410 0000 0000 1021, 유효기간 12/29</span></button>
+      </div>
+      <details class="jump"><summary>화면 바로 가기</summary><div class="groups" id="groups"></div></details>
+      <p class="help"><kbd>Esc</kbd> 뒤로 가기 · 숫자 키로 키패드 입력 · 마우스로 끌어서 스크롤</p>
+    </aside>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
