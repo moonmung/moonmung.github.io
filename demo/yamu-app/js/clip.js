@@ -113,63 +113,76 @@ async function theme(t) {
 }
 
 // ── 장면 ──
+// mark(n): 지금 몇 번째 화면인지 바깥 페이지에 알림 — 옆 그리드(실제 앱 캡처)에서 그 칸이 표시됨. -1은 표시 없음
+const mark = n => { if (window.parent !== window) window.parent.postMessage({ clipStep: n }, location.origin); };
 const PIN = '135790';   // 데모 간편 비밀번호(store.user.pin)
 const SCENES = {
-  /** 홈: 동전이 떨어지며 혜택 금액이 0부터 오름 → 빛이 훑음 → 아래로 넘겨 '놓치기 아까운 혜택' → 옆으로 넘겨 하나 열기 */
+  /** 홈 [H-01 · H-01-2 · R-02]: 동전이 떨어지며 혜택 금액이 0부터 오름 → 빛이 훑음 → 아래로 넘겨 '놓치기 아까운 혜택' → 옆으로 넘겨 톡톡카드 열기 */
   home: {
     start: 'home', intro: true,
     async play() {
+      mark(0);
       await until(() => nav.top?.state.entered, 6000);
       await sleep(1500);
       await swipe('.body', { dy: 310 });
+      mark(1);
       await sleep(600);
       await swipe('.hscroll.tiles', { dx: 200, dur: 600 });
       await sleep(500);
-      await tap(nearestCenter('.hscroll.tiles .tile'));
+      await tap('.hscroll.tiles .tile[data-params*=\'"card":11\']');
       lift();
       if (!await until(at('cardPerf'))) return;
+      mark(2);
       await sleep(2400);
     },
   },
 
-  /** 이거 사도 될까: 키패드로 40만 원 → 다음 → 대형마트 → 비교 → 결과 그래프 → 아래 일정 */
+  /** 이거 사도 될까 [I-01 · I-01i · I-01b · I-02 · I-02-2]: 키패드로 40만 원 → 다음 → 대형마트 → 비교 → 결과 그래프 → 아래 일정 */
   buy: {
     start: 'buyCheck', still: 'buyCheckResult',
     async play() {
+      mark(0);
       await sleep(800);
-      for (const k of ['4', '00', '00', '0']) {
+      for (const [i, k] of ['4', '00', '00', '0'].entries()) {
         await tap(`.keypad [data-key="${k}"]`, { hold: 90, move: 220 });
+        if (!i) mark(1);
         await sleep(140);
       }
       await sleep(500);
       await tap('.cta .btn');
       lift();
       if (!await until(at('buyCheckCond'))) return;
+      mark(2);
       await sleep(800);
       await tap('.bc-chips [data-v="HYPERMARKET"]');
       await sleep(450);
       await tap('[data-act="compare"]');
       lift();
       if (!await until(at('buyCheckResult'))) return;
+      mark(3);
       await until(() => nav.top.state.res, 4000);
       await sleep(2800);
       await swipe('.body', { dy: 330 });
+      mark(4);
       await sleep(2000);
     },
   },
 
-  /** 실적 관리: 탭을 열면 게이지가 차오름 → 롯데카드 실적 → '어떻게 계산했나요?' 펼침 */
+  /** 실적 관리 [H-01 · R-01 · R-02b]: 탭을 열면 게이지가 차오름 → 롯데카드 실적 → '어떻게 계산했나요?' 펼침 */
   perf: {
     start: 'home', still: 'perf',
     async play() {
+      mark(0);
       await sleep(900);
       await tap('.bottombar .tab[data-tab="perf"]');
       lift();
       if (!await until(at('perf'))) return;
+      mark(1);
       await sleep(2100);
       await tap('.perf-row[data-card="13"]');
       lift();
       if (!await until(at('cardPerf'))) return;
+      mark(2);
       await sleep(2000);
       await swipe('.body', { dy: 300 });
       await sleep(400);
@@ -179,34 +192,51 @@ const SCENES = {
     },
   },
 
-  /** 다크 모드: 다크로 홈 · 실적 · 소비분석을 돌고, 시스템 설정을 바꾼 듯 라이트로 갔다가 다시 다크 — 끊김 없이 이어짐 */
+  /** 다크 모드 [H-01 · R-01 · S-01 · F-01 다크 · H-01 라이트]: 다크로 홈 · 실적 · 소비분석 · 잔고예보를 돌고,
+   *  시스템 설정을 바꾼 듯 라이트로 갔다가 다시 다크 — 끝 화면이 첫 화면과 같아 끊김 없이 이어짐 */
   dark: {
     start: 'home', theme: 'dark', seamless: true,
     async play() {
+      mark(0);
       await sleep(1300);
       await tap('.bottombar .tab[data-tab="perf"]');
       lift();
+      mark(1);
       await sleep(2000);
       await tap('.bottombar .tab[data-tab="report"]');
       lift();
+      mark(2);
       await sleep(2000);
       await tap('.bottombar .tab[data-tab="home"]');
       lift();
-      await sleep(1000);
+      mark(0);
+      await sleep(700);
+      await tap('.fc [data-go="forecast"]');
+      lift();
+      if (!await until(at('forecast'))) return;
+      mark(3);
+      await sleep(2400);
+      await tap('.appbar [data-back]');
+      lift();
+      mark(0);
+      await sleep(900);
       await theme('light');
+      mark(4);
       await sleep(1600);
       await theme('dark');
     },
   },
 
-  /** 결제: 홈 → 결제 버튼 → 간편 비밀번호 → 결제 코드(3초 뒤 가맹점이 읽음) → 결제 요청 확인 → 승인 → 완료 */
+  /** 결제 [H-01 · P-06a · P-06 · P-06c · P-06d · P-07]: 홈 → 결제 버튼 → 간편 비밀번호 → 결제 코드(3초 뒤 가맹점이 읽음) → 결제 요청 확인 → 승인 → 완료 */
   pay: {
     start: 'home', still: 'payConfirm', reload: true,   // 결제가 가짜 데이터를 바꾸므로 바퀴마다 새로 불러옴
     async play() {
+      mark(0);
       await sleep(900);
       await tap('.bottombar [data-pay]');
       lift();
       if (!await until(at('payPin'))) return;
+      mark(1);
       await sleep(550);
       for (const d of PIN) {
         await tap(`.keypad [data-key="${d}"]`, { hold: 90, move: 200 });
@@ -214,12 +244,17 @@ const SCENES = {
       }
       await sleep(250);
       lift();
+      if (!await until(at('payCode'))) return;
+      mark(2);
       if (!await until(at('payConfirm'), 9000)) return;
+      mark(3);
       await sleep(1500);
       await tap('[data-act="approve"]');
+      mark(4);
       await sleep(200);
       lift();
       if (!await until(at('payDone'), 6000)) return;
+      mark(5);
       await sleep(3000);
     },
   },
@@ -257,6 +292,7 @@ export async function runClip(name, vp) {
     lift();
     if (sc.seamless) continue;   // 끝 화면이 첫 화면과 같음
     root.classList.remove('playing');   // 막을 덮고
+    mark(-1);
     await sleep(400);
     if (sc.reload) { location.reload(); return; }   // 가짜 데이터까지 처음 상태로
     vp.dataset.theme = startTheme;

@@ -213,6 +213,25 @@ h1, h2, h3, p { margin: 0; }
   padding: 7px 12px; border-radius: 999px; background: rgba(17, 17, 17, .86); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap; text-decoration: none;
 }
 .phone .clip-frame:hover .clip-hint, .phone .clip-frame:focus-visible .clip-hint { opacity: 1; transform: translate(-50%, 0); }
+/* 반복 재생(왼쪽, 휴대폰 4칸 중 1칸 크기 그대로) + 그 장면의 실제 앱 화면(오른쪽, 작은 그리드) */
+.clip-block { --gap: clamp(12px, 2vw, 28px); display: grid; grid-template-columns: calc((100% - 3 * var(--gap)) / 4) 1fr; gap: var(--gap); align-items: start; }
+.clip-block > .clip { position: sticky; top: 84px; }   /* 오른쪽 그리드가 더 길면(좁은 화면) 재생이 따라옴 */
+.clip-block + .clip-block, .clip-block + .phones { margin-top: clamp(36px, 4.5vw, 64px); }
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: clamp(14px, 1.6vw, 22px) clamp(8px, 1.1vw, 14px); }
+.step { margin: 0; }
+.step img {
+  display: block; width: 100%; height: auto; border-radius: clamp(8px, 1vw, 14px); background: #fff; cursor: zoom-in;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, .06), 0 10px 24px -14px rgba(0, 0, 0, .25); transition: opacity .3s, box-shadow .3s, transform .3s;
+}
+.step figcaption { font-size: 11px; line-height: 1.35; color: var(--muted); padding-top: 7px; text-align: center; word-break: keep-all; }
+.step figcaption b { display: block; font-family: var(--mono); font-weight: 500; color: var(--ink-2); }
+.steps.live .step:not(.on) img { opacity: .45; }
+.step.on img { transform: translateY(-3px); box-shadow: 0 0 0 2px #3182F6, 0 14px 28px -14px rgba(49, 130, 246, .6); }
+.steps-note { margin: 16px 0 0; font-size: 12px; color: var(--muted); }
+.panel.dark .step img { background: #17171C; box-shadow: 0 0 0 1px rgba(255, 255, 255, .08), 0 10px 24px -14px rgba(0, 0, 0, .6); }
+.panel.dark .step.on img { box-shadow: 0 0 0 2px #3182F6, 0 14px 28px -14px rgba(49, 130, 246, .6); }
+.panel.dark .step figcaption, .panel.dark .steps-note { color: #9a9ea6; }
+.panel.dark .step figcaption b { color: #d8dbe0; }
 .phone figcaption { font-size: 12px; color: var(--muted); padding-top: 10px; text-align: center; }
 .phone figcaption b { font-family: var(--mono); font-weight: 500; color: var(--ink-2); margin-right: 6px; }
 .panel { background: var(--paper-2); padding: clamp(24px, 4vw, 64px); }
@@ -254,6 +273,8 @@ h1, h2, h3, p { margin: 0; }
 
 /* ───────── responsive ───────── */
 @media (max-width: 960px) {
+  .clip-block { grid-template-columns: calc((100% - var(--gap)) / 2) 1fr; }
+  .steps { grid-template-columns: repeat(3, 1fr); }
   .work-item .cover, .work-item:nth-child(even) .cover { grid-column: 1 / -1; grid-row: auto; }
   .work-item .info, .work-item:nth-child(even) .info { grid-column: 1 / -1; grid-row: auto; padding-top: 12px; }
   .about .lead, .about .side { grid-column: 1 / -1; }
@@ -265,6 +286,7 @@ h1, h2, h3, p { margin: 0; }
   .meta { grid-template-columns: 1fr 1fr; row-gap: 18px; }
 }
 @media (max-width: 640px) {
+  .steps { grid-template-columns: repeat(2, 1fr); }
   .site-head .brand span { display: none; }
   .nav { gap: 14px; }
   .hands { grid-template-columns: 1fr; gap: 28px; border-top: 0; }

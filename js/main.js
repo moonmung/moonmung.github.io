@@ -84,8 +84,19 @@
   document.addEventListener('click', (e) => {
     const img = e.target.closest('.zoomable img, img.zoomable, .phone img, .design-grid img');
     if (!img) return;
-    boxImg.src = img.currentSrc || img.src;
+    boxImg.src = img.dataset.full || img.currentSrc || img.src;   // 작은 그림은 원본 크기로
     boxImg.alt = img.alt;
     box.classList.add('open');
   });
 })();
+
+// 반복 재생(iframe)이 지금 보여 주는 화면을 옆 그리드에서 표시 — iframe이 { clipStep: n }을 보냄(-1은 표시 없음)
+window.addEventListener('message', (e) => {
+  if (e.origin !== location.origin || !e.data || typeof e.data.clipStep !== 'number') return;
+  const frame = [...document.querySelectorAll('.clip-frame iframe')].find((f) => f.contentWindow === e.source);
+  const steps = frame && frame.closest('.clip-block')?.querySelector('.steps');
+  if (!steps) return;
+  const n = e.data.clipStep;
+  steps.classList.toggle('live', n >= 0);
+  steps.querySelectorAll('.step').forEach((el, i) => el.classList.toggle('on', i === n));
+});
