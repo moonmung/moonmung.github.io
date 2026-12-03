@@ -31,6 +31,7 @@ syncTheme();
 // 지금 화면 표시 · 주소(#F-01)
 const nowCode = document.getElementById('nowCode');
 const nowName = document.getElementById('nowName');
+const protoLink = document.getElementById('protoLink');   // 캡처 프로토타입도 지금 화면으로 열림
 const byId = () => Object.values(routes).filter(d => d.id);
 onNavigate(s => {
   if (!s) return;
@@ -39,6 +40,7 @@ onNavigate(s => {
   nowName.textContent = d.label || '';
   document.querySelectorAll('#groups button').forEach(b => b.classList.toggle('on', b.dataset.name === d.name));
   if (d.id && !clip) history.replaceState(null, '', location.search + `#${d.id}`);
+  if (d.id) protoLink.href = `../yamu/index.html?screen=${d.id}`;
 });
 
 // 바로 가기 목록 — 화면 정의의 group · id · label에서 만듭니다
