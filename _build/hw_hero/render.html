@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<!-- hello, world 히어로 랜딩을 한 프레임씩 그리는 녹화용 페이지 — 실제 데모(demo/hello-world)의 CSS · 프레임을 그대로 씀.
+     record.mjs가 연다. 사이트를 localhost:8080에서 띄워 둔 상태여야 함(.claude/launch.json의 portfolio-site). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="http://localhost:8080/demo/hello-world/assets/index-BCNPjBfI.css">
+<link rel="stylesheet" href="http://localhost:8080/demo/hello-world/assets/HeroLanding-Bm8oYW4J.css">
+<style>
+  html, body { margin: 0; background: #020202; }
+  /* 진행 막대의 너비 전환은 녹화에서 끔(시간을 직접 정하므로) */
+  .hero-landing__progress > span { transition: none !important; }
+  .fade-over { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 2000; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const BASE = 'http://localhost:8080/demo/hello-world/hero-sequence/';
+const SECTIONS = [
+  { eyebrow: 'FORGOTTEN PROJECT', title: ['완성했지만,', '아무도 보지 못한 프로젝트'] },
+  { eyebrow: 'MAKE IT VISIBLE', title: ['우리의', '프로젝트를 보이게'] },
+  { eyebrow: 'FIND INSPIRATION', title: ['그 수많은', '프로젝트에서 영감을 얻는'] },
+  { eyebrow: 'HELLO, AGAIN', title: ['세상에 비추는', '우리의 프로젝트'] },
+];
+const SCENE_SECTION = [0, 1, 2, 2, 3];
+const COUNTS = [24, 31, 51, 29, 13];
+const D = COUNTS.flatMap((n, s) => Array.from({ length: n - (s === 0 ? 0 : 1) }, (_, k) => ({ scene: s, frame: k + (s === 0 ? 0 : 1) })));
+const pad = (n, w) => String(n).padStart(w, '0');
+const framePath = (s, f) => `${BASE}scene${s + 1}/frame_${pad(f + 1, 4)}.webp`;
+const loopPath = f => `${BASE}final-loop/frame_${pad(f + 1, 4)}.webp`;
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+// 애니메이션을 정해진 경과 시간에 멈춰 세움
+const at = sec => `style="animation-delay:-${sec.toFixed(4)}s;animation-play-state:paused"`;
+
+window.render = async (st) => {
+  const t = st.t, cur = D[t], Y = SCENE_SECTION[cur.scene], X = SECTIONS[Y];
+  const Q = framePath(cur.scene, cur.frame);
+  const loopOn = st.loop != null, $ = loopOn ? loopPath(st.loop) : null;
+  const Z = t >= D.length - 5, last = Y === SECTIONS.length - 1, atEnd = t === D.length - 1;
+  let h = `<main class="hero-landing">`;
+  h += `<img class="hero-landing__backdrop" src="${Q}" alt="">`;
+  if (loopOn) h += `<img class="hero-landing__loop-backdrop" src="${$}" alt="" ${at(st.loopEl)}>`;
+  h += `<img class="hero-landing__frame" src="${Q}" alt="">`;
+  if (loopOn) h += `<img class="hero-landing__loop-frame" src="${$}" alt="" ${at(st.loopEl)}>`;
+  h += `<div class="hero-landing__shade"></div>`;
+  if (Z && st.zEl < 0.66) h += `<div class="hero-landing__foreground-mask" ${at(st.zEl)}><img src="${loopOn ? $ : Q}" alt=""><div class="hero-landing__foreground-shade"></div></div>`;
+  h += `<header class="hero-landing__header"><div class="hero-landing__mini-logo">hello<span>,</span> world</div><button class="hero-landing__skip" type="button">전체 스킵<span>↗</span></button></header>`;
+  if (Z) {
+    h += `<section class="hero-landing__final is-visible" ${at(st.zEl)}><p>${esc(X.eyebrow)}</p><h1>hello<span>,</span> world</h1><h2><span>${esc(X.title[0])}</span><span>${esc(X.title[1])}</span></h2><button type="button">장롱 속 프로젝트 꺼내기<span>→</span></button></section>`;
+  } else if (st.h && !last) {
+    h += `<section class="hero-landing__story is-visible" ${at(st.capEl)}><p class="hero-landing__eyebrow"><span>${pad(Y + 1, 2)}</span>${esc(X.eyebrow)}</p><h1><span>${esc(X.title[0])}</span><strong>${esc(X.title[1])}</strong></h1></section>`;
+  }
+  h += `<div class="hero-landing__footer"><div class="hero-landing__progress">${SECTIONS.map((_, i) => `<span class="${st.h && i <= Y ? 'is-active' : ''}"></span>`).join('')}<b>${pad(st.h ? Y + 1 : 0, 2)} / 04</b></div>`;
+  h += `<div class="hero-landing__navigation"><button type="button" ${st.h ? '' : 'disabled'}>←</button><span>WHEEL TO SCRUB · ${pad(t + 1, 3)} / ${D.length}</span><button type="button" ${atEnd ? 'disabled' : ''}>→</button></div></div>`;
+  if (!st.h) h += `<div class="hero-landing__start-hint" ${at(st.hintEl)}><span>SCROLL</span>휠을 내려 이야기를 시작하세요</div>`;
+  h += `</main>`;
+  if (st.fade > 0) h += `<img class="fade-over" src="${window.START_SRC}" style="opacity:${st.fade.toFixed(4)}" alt="">`;
+  const root = document.getElementById('root');
+  root.innerHTML = h;
+  await Promise.all([...root.querySelectorAll('img')].map(i => i.decode().catch(() => {})));
+  await document.fonts.ready;
+  await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+  return root.querySelectorAll('img').length;
+};
+</script>
+</body>
+</html>

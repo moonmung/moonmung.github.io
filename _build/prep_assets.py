@@ -115,7 +115,8 @@ def main():
                      ("05_잔디그리드_light", "grass")]:
         img(shots / f"{src}.png", f"hw/{dst}.jpg", 1600)
     vids = HW / "영상"
-    video(vids / "01_히어로랜딩_스크롤시퀀스.mp4", "hw/v_hero.mp4", 1280, 30)
+    # hw/v_hero.mp4는 녹화 대신 _build/hw_hero/record.mjs로 새로 그림(녹화가 10프레임마다 2.2초씩 멈춰 끊겨 보임)
+    # video(vids / "01_히어로랜딩_스크롤시퀀스.mp4", "hw/v_hero.mp4", 1280, 30)
     video(vids / "02_깃허브초원캔버스_light.mp4", "hw/v_meadow.mp4", 1280, 28)
     video(vids / "03_로그인_3D큐브.mp4", "hw/v_cube.mp4", 1280, 28)
 
