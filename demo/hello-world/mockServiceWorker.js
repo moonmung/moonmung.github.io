@@ -96,6 +96,13 @@ addEventListener('fetch', function (event) {
     return
   }
 
+  // 포트폴리오 데모: 목 API(/api/…)만 페이지로 넘기고 이미지 · 글꼴 · 스크립트 같은 정적 파일은
+  // 서비스 워커를 거치지 않게 둡니다. 히어로 랜딩 프레임(webp 196장)이 한 장마다 페이지로 메시지를
+  // 보내 메인 스레드를 막는 바람에 장면이 바뀔 때마다 0.7~1초씩 멈췄습니다.
+  if (!new URL(event.request.url).pathname.startsWith('/api/')) {
+    return
+  }
+
   // Opening the DevTools triggers the "only-if-cached" request
   // that cannot be handled by the worker. Bypass such requests.
   if (
