@@ -88,12 +88,10 @@
       </div>
       <div class="grid-2 reveal">
         <figure class="media">
-          <video data-autoplay muted loop playsinline preload="none" poster="../assets/hw/v_cube.jpg" aria-label="로그인 화면 3D 큐브 영상">
-            <source src="../assets/hw/v_cube.mp4" type="video/mp4">
-          </video>
-          <figcaption>three.js 큐브</figcaption>
+          <iframe class="cube-frame" src="../demo/cube/?embed" title="로그인 큐브 — 직접 돌려 보는 three.js 캔버스" loading="lazy"></iframe>
+          <figcaption>실제 큐브 — 빈 곳을 끌면 전체가, 면을 끌면 그 줄이 돌아가요 (<a href="../demo/cube/" target="_blank" rel="noopener">크게 보기 ↗</a>)</figcaption>
         </figure>
-        <figure class="media zoomable"><img src="../assets/hw/login.jpg" alt="로그인 화면" loading="lazy" width="1920" height="1080"><figcaption>로그인</figcaption></figure>
+        <figure class="media zoomable"><img src="../assets/hw/login.jpg" alt="로그인 화면" loading="lazy" width="1920" height="1080"><figcaption>로그인 화면 예시</figcaption></figure>
       </div>
     </section>
 
@@ -101,8 +99,10 @@
       <div class="block-head reveal">
         <span class="k mono">Screens</span>
         <h2>커뮤니티 화면</h2>
+        <p>왼쪽 내비게이션의 아이콘들입니다. 아이콘에 마우스를 올리면 하는 일이, 누르면 그 화면의 레이아웃이 아래에 나타나요.</p>
       </div>
-      <div class="grid-2 reveal">
+      <div class="hwn reveal" data-hwnav></div>
+      <div class="grid-2 reveal" style="margin-top: var(--g)">
         <figure class="media zoomable"><img src="../assets/hw/feed.jpg" alt="피드" loading="lazy" width="1600" height="900"><figcaption>피드</figcaption></figure>
         <figure class="media zoomable"><img src="../assets/hw/profile.jpg" alt="프로필" loading="lazy" width="1600" height="900"><figcaption>프로필</figcaption></figure>
         <figure class="media zoomable"><img src="../assets/hw/post.jpg" alt="게시글 상세" loading="lazy" width="1600" height="900"><figcaption>게시글 상세</figcaption></figure>
@@ -122,5 +122,6 @@
     <div class="wrap"><span>© 2026 김재성</span><a class="mono" href="../">← Index</a></div>
   </footer>
   <script src="../js/main.js" defer></script>
+  <script src="../js/hw-screens.js" defer></script>
 </body>
 </html>

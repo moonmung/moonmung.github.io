@@ -196,6 +196,8 @@ h1, h2, h3, p { margin: 0; }
 /* 직접 만져 보는 캔버스(iframe) — 높이는 안의 페이지가 { frameH }로 알려 줌. 그 전까지는 대략의 높이 */
 .meadow-frame { display: block; width: 100%; height: calc(min(100vw, 1200px) * .2125 + 150px); border: 0; border-radius: 12px; background: var(--paper-2); }
 .media figcaption a { color: inherit; text-underline-offset: 3px; }
+/* 로그인 큐브(iframe) — 옆의 로그인 화면 이미지(16:9)와 같은 높이, 로그인 카드 색 바탕 */
+.cube-frame { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #1c1e22; }
 .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: var(--g); }
 .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); }
 .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g); }
@@ -305,4 +307,142 @@ h1, h2, h3, p { margin: 0; }
   .vs { grid-template-columns: 1fr; }
   .vs .arrow { transform: rotate(90deg); justify-self: center; }
   .kv { grid-template-columns: 80px 1fr; }
+}
+
+/* ───────── hello, world 커뮤니티 — 내비 아이콘(크게, 가로) + 누르면 그 화면의 빈 레이아웃 ─────────
+   색은 시안 tokens.css 라이트 값(bg #f6f6f8 · surface #fff · accent #ea700f / 700 #ad5107 · neutral-300 #dcdee4) */
+.hwn { --hb: #f6f6f8; --hs: #ffffff; --ht: #15161a; --hd: #e3e4e8; --hn: #dcdee4; --ha: #ea700f; --ha7: #ad5107; --ha1: #fdf1e3; }
+.hwn-icons { position: relative; z-index: 3; display: flex; justify-content: center; gap: clamp(6px, 1.6vw, 18px); padding: 10px 0 18px; }
+.hwn-icons button {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: clamp(50px, 7vw, 78px); height: clamp(50px, 7vw, 78px); padding: 0; border: 0; border-radius: 18px;
+  background: transparent; color: color-mix(in srgb, var(--ht) 50%, transparent); cursor: pointer;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+.hwn-icons button svg { width: clamp(24px, 3vw, 32px); height: auto; }
+.hwn-icons button:hover, .hwn-icons button:focus-visible { color: var(--ha); background: var(--ha1); transform: translateY(-2px); }
+.hwn-icons button[aria-selected="true"] { color: var(--ha7); background: var(--ha1); }
+.hwn-icons button[aria-selected="true"]::after { content: ""; position: absolute; bottom: -9px; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--ha); }
+.hwn-icons button:focus-visible { outline: 2px solid var(--ha7); outline-offset: 2px; }
+/* 마우스를 올리면 뜨는 설명 — 시안 레일 툴팁처럼 어두운 알약. 아이콘 아래에 띄움(위는 고정 머리줄에 가릴 수 있음) */
+.hwn-tip {
+  position: absolute; top: calc(100% + 14px); left: 50%; z-index: 5; transform: translate(-50%, -4px);
+  padding: 8px 12px 9px; border-radius: 10px; background: #15161a; color: #e9eaee; box-shadow: 0 8px 24px -10px rgba(0, 0, 0, .45);
+  font-size: 12px; line-height: 1.45; white-space: nowrap; text-align: left; pointer-events: none; opacity: 0;
+  transition: opacity .14s ease, transform .14s ease;
+}
+.hwn-tip b { display: block; font-size: 13.5px; font-weight: 700; color: #fff; letter-spacing: -0.01em; }
+.hwn-tip::after { content: ""; position: absolute; bottom: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-bottom-color: #15161a; }
+.hwn-icons button:hover .hwn-tip, .hwn-icons button:focus-visible .hwn-tip { opacity: 1; transform: translate(-50%, 0); }
+.hwn-icons button:first-child .hwn-tip { left: 0; transform: translate(0, -4px); }
+.hwn-icons button:first-child:hover .hwn-tip, .hwn-icons button:first-child:focus-visible .hwn-tip { transform: translate(0, 0); }
+.hwn-icons button:first-child .hwn-tip::after { left: clamp(25px, 3.5vw, 39px); }
+.hwn-icons button:last-child .hwn-tip { left: auto; right: 0; transform: translate(0, -4px); }
+.hwn-icons button:last-child:hover .hwn-tip, .hwn-icons button:last-child:focus-visible .hwn-tip { transform: translate(0, 0); }
+.hwn-icons button:last-child .hwn-tip::after { left: auto; right: clamp(20px, 3.5vw, 34px); }
+.hwn-note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+
+/* 와이어프레임 — 앱 셸(레일 · 검색 머리줄) + 화면 본문 */
+.wf {
+  position: relative; display: grid; grid-template-columns: 64px 1fr; min-height: 500px; overflow: hidden;
+  border: 1px solid var(--hd); border-radius: 14px; background: var(--hb); color: var(--ht); font-size: 13px;
+}
+.wf.in { animation: wf-in .28s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes wf-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.wf-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 0; border-right: 1px solid var(--hd); }
+.wf-r { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9px; color: color-mix(in srgb, var(--ht) 45%, transparent); }
+.wf-r.brand { color: var(--ht); margin-bottom: 10px; }
+.wf-r.on { color: var(--ha7); background: var(--ha1); }
+.wf-r.out { margin-top: auto; }
+.wf-main { display: flex; flex-direction: column; min-width: 0; }
+.wf-head { display: flex; align-items: center; justify-content: center; height: 50px; padding: 0 18px; border-bottom: 1px solid var(--hd); background: color-mix(in srgb, var(--hb) 88%, #fff); }
+.wf-search { display: flex; align-items: center; gap: 8px; width: min(380px, 100%); height: 30px; padding: 0 11px; border: 1px solid #c9ccd3; border-radius: 9px; background: #fff; font-size: 11.5px; color: color-mix(in srgb, var(--ht) 42%, transparent); white-space: nowrap; overflow: hidden; }
+.wf-body { position: relative; flex: 1; display: flex; justify-content: center; padding: 18px 20px 26px; }
+.wf-col { width: min(470px, 100%); }
+.wf-tabs { display: flex; justify-content: center; gap: 26px; border-bottom: 1px solid var(--hd); font-size: 12.5px; color: color-mix(in srgb, var(--ht) 55%, transparent); }
+.wf-tabs span { padding: 7px 2px 9px; }
+.wf-tabs .on { color: var(--ht); font-weight: 700; box-shadow: inset 0 -2px 0 var(--ha); }
+.wf-title { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
+.wf-title b { font-size: 16px; letter-spacing: -0.02em; }
+.wf-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 1px solid var(--hn); border-radius: 9px; background: var(--hs); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.wf-btn.sm { padding: 5px 10px; font-size: 11.5px; font-weight: 500; }
+.wf-btn.ghost { border-color: transparent; background: transparent; }
+.wf-btn.primary { border-color: #d26208; background: #d26208; color: #fff; }
+.wf-ibtn { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border: 1px solid var(--hn); border-radius: 8px; background: var(--hs); color: color-mix(in srgb, var(--ht) 60%, transparent); }
+.wf-input { display: flex; align-items: center; gap: 7px; min-height: 32px; padding: 0 11px; border: 1px solid var(--hn); border-radius: 9px; background: var(--hs); font-size: 11.5px; color: color-mix(in srgb, var(--ht) 38%, transparent); white-space: nowrap; overflow: hidden; }
+/* 빈 상태 — 시안 EmptyState(원 64 · 제목 19 · 설명 14)를 칸 크기에 맞춰 줄임 */
+.wf-empty { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 46px 12px 10px; }
+.wf-ring { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%; border: 1px solid var(--hn); background: var(--hs); color: color-mix(in srgb, var(--ht) 50%, transparent); }
+.wf-empty b { margin-top: 16px; font-size: 15.5px; letter-spacing: -0.02em; }
+.wf-empty p { max-width: 300px; margin: 7px 0 0; font-size: 12.5px; line-height: 1.65; color: color-mix(in srgb, var(--ht) 62%, transparent); word-break: keep-all; }
+.wf-empty .wf-btn { margin-top: 16px; }
+/* 비어 있는 자리(사람 · 이름 등 내용이 들어갈 곳) */
+.sk { display: block; height: 9px; border-radius: 5px; background: #e6e7eb; }
+.sk.b { height: 12px; }
+.sk-av { flex: none; width: 30px; height: 30px; border-radius: 50%; background: #e6e7eb; }
+.sk-av.lg { width: 58px; height: 58px; }
+.sk-chip { width: 58px; height: 22px; border-radius: 999px; border: 1px dashed #cfd2d8; }
+.sk-badge { width: 30px; height: 30px; border-radius: 50%; border: 1px dashed #cfd2d8; }
+/* 채팅 — 2패널 */
+.wf-chat .wf-body { padding: 0; }
+.wf-split { display: grid; grid-template-columns: minmax(200px, 300px) 1fr; width: 100%; }
+.wf-list { padding: 16px 16px 20px; border-right: 1px solid var(--hd); }
+.wf-list .wf-input { margin-bottom: 4px; }
+.wf-list .wf-empty { padding-top: 34px; }
+.wf-thread { display: flex; flex-direction: column; min-width: 0; }
+.wf-roomhead { display: flex; align-items: center; gap: 10px; height: 54px; padding: 0 18px; border-bottom: 1px solid var(--hd); }
+.wf-msgs { flex: 1; }
+.wf-bar { display: flex; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--hd); }
+.wf-bar .wf-input { flex: 1; min-height: 36px; }
+.wf-send { display: flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9px; background: var(--ha1); color: var(--ha7); }
+/* 프로필 */
+.wf-hero { display: flex; align-items: center; gap: 14px; padding: 4px 0 14px; }
+.wf-lines { display: grid; gap: 8px; flex: 1; }
+.wf-stats { display: flex; gap: 18px; padding-bottom: 12px; font-size: 12.5px; color: color-mix(in srgb, var(--ht) 60%, transparent); }
+.wf-stats b { color: var(--ht); font-variant-numeric: tabular-nums; }
+.wf-row { display: flex; gap: 8px; padding-bottom: 10px; }
+.wf-field { display: flex; align-items: flex-end; height: 52px; margin-top: 4px; padding: 8px 10px; border: 1px dashed #cfd2d8; border-radius: 10px; border-bottom: 2px solid #d9dade; }
+.wf-field span { font-size: 11px; font-weight: 700; color: color-mix(in srgb, var(--ht) 50%, transparent); }
+.wf-prof .wf-empty { padding-top: 18px; border-top: 1px solid var(--hd); margin-top: 14px; }
+.wf-prof .wf-ring { width: 46px; height: 46px; }
+.wf-prof .wf-empty b { margin-top: 12px; }
+/* 게시글 작성 — 피드 위에 뜨는 작성 창 */
+.wf-behind { opacity: .5; }
+.wf-newp .wf-body { position: static; }   /* 막이 레일 · 머리줄까지 덮도록(.wf 기준) */
+.wf-dim { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 18px; background: color-mix(in srgb, #0b0c0e 30%, transparent); backdrop-filter: blur(2px); -webkit-backdrop-filter: blur(2px); }
+.wf-modal { display: grid; gap: 5px; width: min(520px, 100%); padding: 16px 20px 16px; border-radius: 14px; background: var(--hs); box-shadow: 0 24px 60px -20px rgba(0, 0, 0, .5); }
+.wf-modal label { margin-top: 5px; font-size: 11.5px; font-weight: 600; }
+.wf-modal .wf-input { min-height: 30px; }
+.wf-mhead { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+.wf-mhead b { font-size: 15.5px; letter-spacing: -0.02em; }
+.wf-seg { display: flex; gap: 4px; padding: 3px; border: 1px solid var(--hd); border-radius: 9px; font-size: 11.5px; }
+.wf-seg span { padding: 4px 12px; border-radius: 6px; color: color-mix(in srgb, var(--ht) 55%, transparent); }
+.wf-seg .on { background: var(--ha1); color: var(--ha7); font-weight: 600; }
+.wf-x { margin-left: auto; font-size: 20px; line-height: 1; color: color-mix(in srgb, var(--ht) 50%, transparent); }
+.wf-drop { display: flex; align-items: center; justify-content: center; width: 78px; height: 46px; border: 1px dashed #c9ccd3; border-radius: 9px; color: color-mix(in srgb, var(--ht) 40%, transparent); }
+.wf-modal .wf-area { align-items: flex-start; min-height: 52px; padding-top: 8px; }
+.wf-mfoot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+.wf-tabbar { display: none; }
+
+/* 좁은 화면 — 앱도 레일 대신 하단 탭바 · 채팅은 목록만 · 작성 창은 아래 시트 */
+@media (max-width: 640px) {
+  .hwn-icons { gap: 2px; }
+  .hwn-tip { white-space: normal; width: max-content; max-width: 210px; }
+  .wf { grid-template-columns: 1fr; min-height: 0; }
+  .wf.wf-newp { min-height: 440px; }   /* 작성 창이 잘리지 않게 */
+  .wf-rail { display: none; }
+  .wf-body { padding: 14px 14px 22px; }
+  .wf-tabs { gap: 18px; }
+  .wf-split { grid-template-columns: 1fr; }
+  .wf-thread { display: none; }
+  .wf-list { border-right: 0; }
+  .wf-dim { align-items: flex-end; padding: 0; }
+  .wf-modal { border-radius: 14px 14px 0 0; }
+  .wf-tabbar { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--hd); background: var(--hs); }
+  .wf-tabbar span { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 8px 0 9px; font-size: 10px; color: color-mix(in srgb, var(--ht) 58%, transparent); }
+  .wf-tabbar .on { color: var(--ha7); font-weight: 600; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf.in { animation: none; }
+  .hwn-icons button, .hwn-tip { transition: none; }
 }

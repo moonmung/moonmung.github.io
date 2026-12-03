@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>로그인 큐브 — hello, world · 김재성 포트폴리오</title>
+  <meta name="description" content="hello, world 로그인 화면의 three.js 큐브. 끌어서 돌리고, 면을 끌어 한 줄씩 돌려 보세요.">
+  <script>
+    // 임베드(?embed)면 포트폴리오 페이지 안 iframe — 바깥 머리줄 없이 큐브 칸만
+    if (/[?&]embed\b/.test(location.search)) document.documentElement.classList.add('embed');
+    if (/[?&]theme=light\b/.test(location.search)) document.documentElement.dataset.theme = 'light';
+  </script>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <style>
+    /* 로그인 카드 색(시안 tokens — surface) 위에 큐브를 알파로 얹음 */
+    :root { color-scheme: light; --bg: #f6f6f8; --surface: #ffffff; --text: #15161a; --line: #d9dade; --acc-bg: #fdf1e3; --acc: #ad5107; --cell: #f3f3f5; }
+    [data-theme="dark"] { color-scheme: dark; --bg: #141518; --surface: #1c1e22; --text: #e9eaee; --line: color-mix(in srgb, #e9eaee 16%, transparent); --acc-bg: #331f0d; --acc: #f8ab72; --cell: #1c1e22; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: var(--bg); color: var(--text);
+      font-family: "Pretendard Variable", Pretendard, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; word-break: keep-all;
+      transition: background-color .4s ease, color .4s ease;
+    }
+    a { color: inherit; }
+    .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 56px; padding: 0 20px; border-bottom: 1px solid var(--line); }
+    .top .brand { font-weight: 800; font-size: 15px; text-decoration: none; }
+    .top .brand span { opacity: .55; font-weight: 500; }
+    .top .back { font-size: 13px; text-decoration: none; padding: 7px 12px; border-radius: 999px; background: var(--text); color: var(--bg); font-weight: 600; white-space: nowrap; }
+    .stage { max-width: 1100px; margin: 0 auto; padding: clamp(20px, 5vw, 56px) clamp(16px, 4vw, 40px); }
+
+    .cell { position: relative; aspect-ratio: 16 / 9; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; transition: background-color .4s ease; }
+    .host { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .host canvas { display: block; touch-action: pan-y; cursor: grab; }   /* 폰: 세로로 밀면 페이지 스크롤, 가로로 끌면 큐브 */
+    .host canvas:active { cursor: grabbing; }
+    .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12.5px; letter-spacing: .02em; color: color-mix(in srgb, var(--text) 50%, transparent); pointer-events: none; transition: opacity .4s ease; }
+    .loading.done { opacity: 0; }
+    .fallback { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+    .seg { position: absolute; top: 12px; right: 12px; z-index: 2; display: flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; background: color-mix(in srgb, var(--surface) 80%, transparent); }
+    .seg button { font: 500 11px/1.2 "Pretendard Variable", Pretendard, sans-serif; padding: 6px 11px; border: 0; background: transparent; cursor: pointer; color: color-mix(in srgb, var(--text) 52%, transparent); }
+    .seg button + button { border-left: 1px solid var(--line); }
+    .seg button[aria-pressed="true"] { background: var(--acc-bg); color: var(--acc); }
+    .seg button:hover { color: var(--text); }
+    .seg button:focus-visible { outline: 2px solid var(--acc); outline-offset: -2px; }
+    .hint { margin: 12px 0 0; font-size: 12.5px; line-height: 1.6; color: color-mix(in srgb, var(--text) 55%, transparent); }
+
+    /* 포트폴리오 안 iframe — 칸이 곧 페이지 */
+    html.embed, html.embed body { background: var(--cell); }   /* 흰 페이지 위에서도 칸이 보이게 — 라이트는 연회색 */
+    html.embed .top, html.embed .hint { display: none; }
+    html.embed .stage { max-width: none; padding: 0; height: 100%; }
+    html.embed .cell { aspect-ratio: auto; height: 100%; border: 0; border-radius: 0; background: var(--cell); }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="../../work/hello-world.html">hello, world <span>· 로그인 큐브</span></a>
+    <a class="back" href="../../work/hello-world.html">포트폴리오로</a>
+  </header>
+  <main class="stage">
+    <div class="cell" id="cell">
+      <div class="seg" role="group" aria-label="테마">
+        <button type="button" data-mode="light" aria-pressed="false">라이트</button>
+        <button type="button" data-mode="dark" aria-pressed="true">다크</button>
+      </div>
+      <div class="host" id="host"></div>
+      <div class="loading" id="loading">큐브를 준비하는 중…</div>
+    </div>
+    <p class="hint">빈 곳을 끌면 큐브 전체가, 면을 끌면 그 줄이 돌아가요. 놓으면 손의 속도를 안고 계속 돌아요.</p>
+  </main>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
