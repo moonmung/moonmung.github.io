@@ -69,14 +69,16 @@
 
   function draw() {
     const W = stage.clientWidth;
+    // 지금 표시할 판 — 마지막으로 들어오기 시작한 판을 다음 판이 시작할 때까지 쥔다.
+    //   (판이 다 들어온 순간 놓으면 판 사이 빈 0.2초 동안 검은 칸이 밝아졌다 다시 검어져 깜박였다)
     let on = -1;
+    if (t < SWAY0) for (let k = 0; k < ORDER.length; k++) if (t >= IN0 + GAP * k) on = k;
     const sway = t > SWAY0 && t < SWAY0 + SWAY ? Math.sin((t - SWAY0) / SWAY * Math.PI * 2) : 0;
     const out = clamp((t - OUT0) / OUTD);
     imgs.forEach((im, k) => {
       const [side, layer] = ORDER[k];
       const sign = side === 'left' ? -1 : 1;
       const p = clamp((t - (IN0 + GAP * k)) / DUR);
-      if (p > 0 && p < 1) on = k;
       const off = (1 - outC(p)) + inC(out);   // 1 = 바깥으로 완전히 밀려난 자리
       const dx = -sway * MOVE[layer] * W * 0.028;   // 커서가 오른쪽이면 판은 왼쪽으로
       im.style.transform = `translateX(${(sign * off * 104).toFixed(2)}%) translateX(${dx.toFixed(1)}px)`;
@@ -84,7 +86,7 @@
     });
     steps.forEach((li, k) => {
       li.classList.toggle('on', k === on);
-      li.classList.toggle('done', t >= IN0 + GAP * k + DUR && out < 1);
+      li.classList.toggle('done', k !== on && t >= IN0 + GAP * k + DUR && out < 1);
     });
     if (on >= 0) { const [s, l] = ORDER[on]; nowEl.textContent = `${String(on + 1).padStart(2, '0')} · ${SIDE[s]} ${LAYER[l]}`; }
     else if (sway) nowEl.textContent = '마우스 ← →  맨뒤 1 · 중간 .5 · 맨앞 .15';
