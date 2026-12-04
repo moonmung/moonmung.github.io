@@ -90,6 +90,54 @@
   });
 })();
 
+// 무거운 iframe(3D 바다 · 큐브 · 초원 · 앱 반복 재생) — 화면 가까이 올 때만 띄우고, 멀어지면 내려놓는다.
+//   한 페이지에 three.js 화면이 여럿이라 다 띄워 두면 스크롤할수록 GPU · 메모리가 쌓인다. 그래서
+//   - src 대신 data-src 로 적어 두고, 화면에서 한 화면 거리 안에 들어오면 그때 연다
+//   - 두 화면 넘게 멀어지면 내려놓는다 — iframe 을 빈 새것으로 갈아 끼운다 (src 를 바꾸면 뒤로 가기 기록이 쌓인다)
+//   - 같은 종류(data-kind)는 동시에 몇 개까지만 — 3D 는 2개(폰 1개). 넘치면 덜 보이는 · 먼 것부터 내려놓는다
+//   내려놓은 동안에는 뒤에 깔린 포스터(있으면)가 보인다. 안에서는 화면 밖이면 스스로 멈춘다(바다 · 앱 반복 재생)
+(() => {
+  const slots = [...document.querySelectorAll('iframe[data-src]')].map((el) => ({ el, kind: el.dataset.kind || '3d' }));
+  if (!slots.length) return;
+  const small = window.matchMedia('(max-width: 640px), (pointer: coarse)').matches;
+  const CAP = { '3d': small ? 1 : 2, app: small ? 2 : 3 };
+  const NEAR = 1, FAR = 2;   // 화면 높이의 몇 배
+  // 화면과의 거리 (화면 높이 배수) — 보이는 것은 보이는 비율만큼 음수라 더 많이 보이는 것이 앞선다
+  const gap = (el) => {
+    const r = el.getBoundingClientRect(), vh = window.innerHeight;
+    if (r.bottom <= 0) return -r.bottom / vh;
+    if (r.top >= vh) return (r.top - vh) / vh;
+    return -(Math.min(r.bottom, vh) - Math.max(r.top, 0)) / Math.max(1, r.height);
+  };
+  const live = (s) => s.el.hasAttribute('src');
+  const open = (s) => { s.el.src = s.el.dataset.src; };
+  const close = (s) => {
+    const blank = s.el.cloneNode(false);
+    blank.removeAttribute('src');
+    s.el.closest('.sea-live')?.classList.remove('ready');
+    const steps = s.el.closest('.clip-block')?.querySelector('.steps');
+    if (steps) { steps.classList.remove('live'); steps.querySelectorAll('.step.on').forEach((e) => e.classList.remove('on')); }
+    s.el.replaceWith(blank);
+    s.el = blank;
+  };
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const d = new Map(slots.map((s) => [s, gap(s.el)]));
+    Object.keys(CAP).forEach((kind) => {
+      slots.filter((s) => s.kind === kind).sort((a, b) => d.get(a) - d.get(b)).forEach((s, i) => {
+        const want = i < CAP[kind] && d.get(s) < (live(s) ? FAR : NEAR);
+        if (want && !live(s)) open(s);
+        else if (!want && live(s)) close(s);
+      });
+    });
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', queue, { passive: true });
+  window.addEventListener('resize', queue);
+  update();
+})();
+
 // 반복 재생(iframe)이 지금 보여 주는 화면을 옆 그리드에서 표시 — iframe이 { clipStep: n }을 보냄(-1은 표시 없음)
 window.addEventListener('message', (e) => {
   if (e.origin !== location.origin || !e.data || typeof e.data.clipStep !== 'number') return;

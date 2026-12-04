@@ -168,7 +168,7 @@ h1, h2, h3, p { margin: 0; }
 .demo-btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .demo-btn.ghost:hover { background: var(--ink); color: var(--paper); }
 .demo-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
-.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--g); border-top: 1px solid var(--ink); margin-top: clamp(36px, 5vw, 64px); padding-top: 16px; }
+.meta { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--g); border-top: 1px solid var(--ink); margin-top: clamp(36px, 5vw, 64px); padding-top: 16px; }
 .meta div .mono { color: var(--muted); display: block; margin-bottom: 4px; }
 .meta div span:last-child { font-size: 15px; font-weight: 600; }
 
@@ -609,4 +609,45 @@ h1, h2, h3, p { margin: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tune-clip, .tune-clip::after { transition: none; }
+}
+
+/* ───────── 향해 반복 재생 · 좌우 윙 ───────── */
+/* 실제 바다(?embed&clip=buoy|zone)가 스스로 누르는 화면 — 사람 입력은 막고, 누르면 라이브 데모 */
+.sea-clip .sea-box { display: block; border-radius: 12px; isolation: isolate; }
+.sea-clip .sea-frame { pointer-events: none; }
+.sea-clip .clip-hint {
+  position: absolute; right: 14px; bottom: 14px; z-index: 1; transform: translateY(6px); opacity: 0; transition: opacity .2s, transform .2s;
+  padding: 7px 12px; border-radius: 999px; background: rgba(17, 17, 17, .82); color: #fff; font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.sea-clip .sea-box:hover .clip-hint, .sea-clip .sea-box:focus-visible .clip-hint { opacity: 1; transform: none; }
+
+/* 좌우 윙 6판 (js/hh-wings.js) — 1920×1080 원고와 같은 비율의 검은 판. 판마다 바깥 아래 모서리에 붙음 */
+.wings { margin: clamp(36px, 4.5vw, 64px) 0 0; }
+.wings-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #050506; }
+.wings-stage img { position: absolute; bottom: 0; display: block; height: auto; max-width: none; will-change: transform; pointer-events: none; user-select: none; }
+.wings-stage img[data-side="left"] { left: 0; }
+.wings-stage img[data-side="right"] { right: 0; }
+.wings-stage img[data-layer="far"] { z-index: 1; }
+.wings-stage img[data-layer="mid"] { z-index: 2; }
+.wings-stage img[data-layer="near"] { z-index: 3; }
+.wings-zone, .wings-now { position: absolute; top: clamp(12px, 1.6vw, 20px); z-index: 5; font-size: 11px; letter-spacing: .08em; color: #8b8d94; transition: opacity .4s; }
+.wings-zone { left: clamp(14px, 1.8vw, 22px); text-transform: uppercase; }
+.wings-now { right: clamp(14px, 1.8vw, 22px); padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .08); color: #e9e9ec; letter-spacing: .02em; }
+.wings-now:empty { opacity: 0; }
+.wings-order { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.wings-order li { padding: 9px 10px; border-radius: 8px; background: var(--paper-2); font-size: 12.5px; font-weight: 600; color: var(--muted); transition: background .35s, color .35s; }
+.wings-order li .mono { display: block; margin-bottom: 2px; font-size: 10px; font-weight: 400; }
+.wings-order li.done { color: var(--ink-2); }
+.wings-order li.on { background: #16161a; color: #fff; }
+.wings figcaption { padding-top: 10px; font-size: 13px; color: var(--muted); }
+.wings-notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--g); margin: clamp(28px, 3.5vw, 44px) 0 0; }
+.wings-notes div { border-top: 1px solid var(--ink); padding-top: 12px; }
+.wings-notes dt { font-size: 11px; color: var(--muted); }
+.wings-notes dd { margin: 8px 0 0; font-size: 14px; line-height: 1.65; color: var(--ink-2); }
+@media (max-width: 960px) { .wings-notes { grid-template-columns: 1fr; gap: 18px; } }
+@media (max-width: 640px) {
+  .wings-order { grid-template-columns: repeat(3, 1fr); }
+  .wings-zone, .wings-now { top: 8px; font-size: 10px; }
+  .wings-zone { left: 10px; }
+  .wings-now { right: 8px; padding: 4px 8px; }
 }
