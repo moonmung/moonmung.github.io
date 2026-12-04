@@ -63,7 +63,7 @@
       im.src = d.src;
       im.style.width = (d.w / 1920 * 100) + '%';
     });
-    zoneEl.textContent = `${zone} · ${i % ZONES.length + 1} / ${ZONES.length}`;
+    zoneEl.textContent = `${zone}, ${i % ZONES.length + 1} / ${ZONES.length}`;
     busy = false;
   }
 
@@ -88,8 +88,8 @@
       li.classList.toggle('on', k === on);
       li.classList.toggle('done', k !== on && t >= IN0 + GAP * k + DUR && out < 1);
     });
-    if (on >= 0) { const [s, l] = ORDER[on]; nowEl.textContent = `${String(on + 1).padStart(2, '0')} · ${SIDE[s]} ${LAYER[l]}`; }
-    else if (sway) nowEl.textContent = '마우스 ← →  맨뒤 1 · 중간 .5 · 맨앞 .15';
+    if (on >= 0) { const [s, l] = ORDER[on]; nowEl.textContent = `${SIDE[s]}, ${LAYER[l]}`; }
+    else if (sway) nowEl.textContent = '마우스 ← →  맨뒤 1, 중간 .5, 맨앞 .15';
     else nowEl.textContent = '';
   }
 

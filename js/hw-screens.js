@@ -32,10 +32,10 @@
   // 레일 순서 = 시안 AppShell railItems + 게시글 작성
   const ITEMS = [
     { id: 'home', name: '홈', role: '팔로우한 개발자의 프로젝트와 카드뉴스가 모이는 피드' },
-    { id: 'noti', name: '알림', role: '내 프로젝트에 온 좋아요 · 댓글 · 팔로우 소식' },
-    { id: 'chat', name: '채팅', role: '개발자와 1:1 · 그룹으로 나누는 대화' },
+    { id: 'noti', name: '알림', role: '내 프로젝트에 온 좋아요, 댓글, 팔로우 소식' },
+    { id: 'chat', name: '채팅', role: '개발자와 1:1, 그룹으로 나누는 대화' },
     { id: 'likes', name: '좋아요 목록', role: '하트를 누른 게시물을 다시 모아 보기' },
-    { id: 'prof', name: '프로필', role: '커밋 초원 · 업적 배지 · 내 게시글' },
+    { id: 'prof', name: '프로필', role: '커밋 초원, 업적 배지, 내 게시글' },
     { id: 'newp', name: '게시글 작성', role: '프로젝트나 카드뉴스를 올리는 작성 창' },
   ];
 
@@ -108,13 +108,13 @@
 
   // ── 예시 데이터 — 시안 mocks/feed · notifications · chat · likes · profile에서 몇 개만 ──
   const POSTS = [
-    { a: 'm', who: 'minseo-dev', when: '18분 전', title: 'Kinetic Grid — Generative Type Playground', desc: '단어를 파티클과 모션 기반의 키네틱 3D 비주얼로 변환하는 WebGL 플레이그라운드입니다.', g: 'o', label: '&lt;/&gt; KINETIC-GRID', likes: 342, cm: 3 },
+    { a: 'm', who: 'minseo-dev', when: '18분 전', title: 'Kinetic Grid Generative Type Playground', desc: '단어를 파티클과 모션 기반의 키네틱 3D 비주얼로 변환하는 WebGL 플레이그라운드입니다.', g: 'o', label: '&lt;/&gt; KINETIC-GRID', likes: 342, cm: 3 },
     { a: 'y', who: 'yeeun-ui', when: '7시간 전', title: '웹 성능 체크리스트 여덟 가지', desc: '배포 전에 한 번씩 확인하면 좋은 성능 항목을 카드 8장으로 정리했어요.', g: 'c', label: '≡ CARD-NEWS', likes: 511, cm: 3, card: true },
-    { a: 'j', who: 'jihoon-lab', when: '어제', title: 'Local Lens — Neighborhood Data Explorer', desc: '공공 데이터를 지도와 인터랙티브 차트로 탐색하는 지역 데이터 시각화 프로젝트입니다.', g: 'g', label: ':: LOCAL-LENS', likes: 185, cm: 2 },
+    { a: 'j', who: 'jihoon-lab', when: '어제', title: 'Local Lens Neighborhood Data Explorer', desc: '공공 데이터를 지도와 인터랙티브 차트로 탐색하는 지역 데이터 시각화 프로젝트입니다.', g: 'g', label: ':: LOCAL-LENS', likes: 185, cm: 2 },
   ];
   const post = (p) => `
     <article class="wf-post">
-      <div class="wf-by">${av(p.a)}<b>${p.who}</b><span>· ${p.when}</span>${p.card ? '<span class="wf-pill">카드뉴스</span>' : ''}</div>
+      <div class="wf-by">${av(p.a)}<b>${p.who},</b><span>${p.when}</span>${p.card ? '<span class="wf-pill">카드뉴스</span>' : ''}</div>
       <h4>${p.title}</h4>
       <p>${p.desc}</p>
       ${thumb(p.g, p.label, 'wide')}
@@ -145,10 +145,10 @@
     { t: '아, 그리고 카드뉴스 커버도 같이 봐주실 수 있어요?', when: '오전 11:40' },
   ];
   const LIKED = [
-    { g: 'o', label: '◇ AURORA-UI', title: 'Aurora UI — 모션 컴포넌트 킷', who: 'seoyeon-px', likes: 812, cm: 64 },
-    { g: 's', label: '{ } SHIPFAST', title: 'ShipFast — Next.js SaaS Boilerplate', who: 'alex-rivera', likes: 219, cm: 34 },
+    { g: 'o', label: '◇ AURORA-UI', title: 'Aurora UI 모션 컴포넌트 킷', who: 'seoyeon-px', likes: 812, cm: 64 },
+    { g: 's', label: '{ } SHIPFAST', title: 'ShipFast Next.js SaaS Boilerplate', who: 'alex-rivera', likes: 219, cm: 34 },
     { g: 'c', label: '≡ CARD-NEWS', title: '웹 성능 체크리스트 여덟 가지', who: 'yeeun-ui', likes: 511, cm: 46 },
-    { g: 'p', label: '※ SHADER-LAB', title: 'Shader Lab — GLSL 실험실', who: 'gyuwon-shader', likes: 388, cm: 27 },
+    { g: 'p', label: '※ SHADER-LAB', title: 'Shader Lab GLSL 실험실', who: 'gyuwon-shader', likes: 388, cm: 27 },
   ];
   const MY = [['o', '&lt;/&gt; KINETIC-GRID'], ['s', '{ } SHIPFAST'], ['g', ':: LOCAL-LENS'], ['p', '=&gt; PRISM-NOTES'], ['c', '$_ FORGE-CLI'], ['b', '[ ] PIXEL-DIARY']];
   const BADGE = { gold: 'linear-gradient(135deg,#fff1b8,#e8b423 60%,#a8740a)', silver: 'linear-gradient(135deg,#ffffff,#c9ced8 60%,#8b93a3)', bronze: 'linear-gradient(135deg,#ffe0c4,#d98a4e 60%,#9b5524)' };
@@ -197,7 +197,7 @@
         <div class="wf-stats"><span>게시글 <b>9</b></span><span>팔로워 <b>128</b></span><span>팔로잉 <b>87</b></span></div>
         <div class="wf-row">${['TypeScript', 'React', 'Next.js', 'Three.js'].map((t) => `<span class="wf-chip">${t}</span>`).join('')}<span class="wf-chip more">+6</span></div>
         <div class="wf-row">${['gold', 'silver', 'silver', 'silver', 'bronze'].map((t) => `<i class="wf-badge" style="background:${BADGE[t]}"></i>`).join('')}<span class="wf-chip more">+10</span></div>
-        <div class="wf-field mock" role="img" aria-label="커밋 초원"><span>깃허브 활동 · 1,284 COMMITS</span></div>
+        <div class="wf-field mock" role="img" aria-label="커밋 초원"><span>깃허브 활동, 1,284 COMMITS</span></div>
         <div class="wf-pgrid">${MY.map(([g, l]) => thumb(g, l, 'sq')).join('')}</div>
       </div>`,
     newp: () => composer(true),
@@ -254,7 +254,7 @@
         <button type="button" data-mode="mock" aria-pressed="true">예시 데이터</button>
         <button type="button" data-mode="empty" aria-pressed="false">비어 있을 때</button>
       </div>
-      <p class="hwn-note">예시 글 · 사람은 시안 목데이터(가상의 사용자)이고 사진 자리는 그라데이션이에요. ‘비어 있을 때’는 시안의 빈 화면 문구 그대로입니다.</p>
+      <p class="hwn-note">예시 글, 사람은 시안 목데이터(가상의 사용자)이고 사진 자리는 그라데이션이에요. ‘비어 있을 때’는 시안의 빈 화면 문구 그대로입니다.</p>
     </div>`;
 
   const panel = host.querySelector('.hwn-panel');
