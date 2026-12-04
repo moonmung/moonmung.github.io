@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E2%80%94%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=5">
+  <link rel="stylesheet" href="../css/style.css?v=6">
 </head>
 <body class="t-hh">
   <header class="site-head">
@@ -93,17 +93,11 @@
         <figure class="media zoomable"><img src="../assets/hh/sunset.jpg" alt="완성된 노을 바다" loading="lazy" width="1920" height="1080"><figcaption>완성 · 노을 바다</figcaption></figure>
       </div>
 
-      <!-- 배를 뺀 바다는 코드 — 수치는 라이브 사이트에서 첫 화면(배까지)까지 받은 파일의 압축 크기 합(2026-12-04 측정),
-           656 은 엔진 params 의 슬라이더 범위(PARAM_RANGES) 개수 -->
+      <!-- 배를 뺀 바다는 코드 -->
       <div class="code-sea reveal">
         <span class="k mono">Code only</span>
         <h3>배를 제외한 바다의 모든 것은<br>셰이더 코드</h3>
         <p>물결 · 하늘 · 노을빛 · 흰 거품 · 부표는 이미지 텍스처 없이 셰이더 코드로 그렸습니다. 밖에서 가져온 3D 모델은 배와 작은 돌고래 하나뿐이고, 이미지는 해역 연출 그림과 향수 사진에만 씁니다. 그래서 3D 바다인데도 첫 화면이 가볍습니다.</p>
-        <dl class="cs-stats">
-          <div><dt class="mono">Sea textures</dt><dd>0<small>장</small></dd><dd class="s">바다를 그리는 데 쓴 이미지</dd></div>
-          <div><dt class="mono">First load</dt><dd>1.6<small>MB</small></dd><dd class="s">첫 화면까지 받는 파일 · 그중 배 모델 1.1MB</dd></div>
-          <div><dt class="mono">Tunable values</dt><dd>656<small>개</small></dd><dd class="s">슬라이더로 조절할 수 있게 열어 둔 값</dd></div>
-        </dl>
       </div>
 
       <!-- 개발용 슬라이더 패널을 작게 다시 정리한 화면 (js/hh-tune.js 가 채움) -->
@@ -113,7 +107,7 @@
           <div class="tune-clip"><div class="tune-grid" aria-hidden="true"></div></div>
           <button class="tune-more" type="button" aria-expanded="false">35묶음 전부 펼치기</button>
         </div>
-        <figcaption>개발용 슬라이더 패널을 다시 정리한 화면 — 파도 · 수면 · 거품 · 배 · 연출까지 35묶음 346개 항목을 하나씩 맞춰 가며 바다를 구성했습니다. 선은 값의 범위, 점은 완성 화면에 들어간 값의 자리입니다. 패널 밖에서 더한 값까지 합치면 656개입니다.</figcaption>
+        <figcaption>개발용 슬라이더 패널을 다시 정리한 화면</figcaption>
       </figure>
     </section>
 
@@ -133,7 +127,6 @@
           <iframe class="sea-frame" data-src="../demo/hyanghae/landing/?embed&amp;clip=buoy" data-kind="3d" title="빛 부표 반복 재생" tabindex="-1" aria-hidden="true"></iframe>
           <span class="clip-hint">직접 해 보기 ↗</span>
         </a>
-        <figcaption>실제 화면 반복 재생 — 부표를 누름 → 카드 · 닮은 향수 12개 → 카드를 닫고 빈 바다를 누르면 배가 그쪽으로</figcaption>
       </figure>
     </section>
 
@@ -141,7 +134,7 @@
       <div class="block-head reveal">
         <span class="k mono">Zones</span>
         <h2>해당 해역 도착 애니메이션 — 좌우 윙 오브젝트</h2>
-        <p>바다는 수평선 하나로 나뉜 단면적인 화면이라 깊이가 잘 느껴지지 않습니다. 그래서 해역에 도착하는 순간 그 향조의 재료가 좌우에서 층층이 들어서도록, 공간감 있는 오브젝트로 화면을 감싸 몰입감을 높였습니다.</p>
+        <p class="lines">바다는 수평선 하나로 나뉜 단면적인 화면이라 깊이가 잘 느껴지지 않습니다.<br>그래서 해역에 도착하는 순간 그 향조의 재료가 좌우에서 층층이 들어서도록,<br>공간감 있는 오브젝트로 화면을 감싸 몰입감을 높였습니다.</p>
       </div>
       <figure class="media sea-live sea-clip reveal">
         <a class="sea-box" href="../demo/hyanghae/" target="_blank" rel="noopener" aria-label="해역 도착 반복 재생 — 눌러서 라이브 데모 열기">
@@ -152,7 +145,6 @@
           <iframe class="sea-frame" data-src="../demo/hyanghae/landing/?embed&amp;clip=zone" data-kind="3d" title="해역 도착 반복 재생" tabindex="-1" aria-hidden="true"></iframe>
           <span class="clip-hint">직접 해 보기 ↗</span>
         </a>
-        <figcaption>실제 화면 반복 재생 — 부표 → 카드의 ‘이 향의 해역으로’ → 해역 도착. 커서를 좌우로 움직이면 윙 세 층이 서로 다르게 움직입니다</figcaption>
       </figure>
 
       <!-- 좌우 윙 구성 — 검은 바탕에 윙 6판만 실제 등장 순서대로 천천히 (js/hh-wings.js) -->
@@ -169,13 +161,7 @@
           <li><span class="mono">05</span>좌 · 맨앞</li>
           <li><span class="mono">06</span>우 · 맨앞</li>
         </ol>
-        <figcaption>좌우 윙 6판이 들어서는 순서 — 실제로는 판 하나가 1.1초 동안 바깥에서 밀려 들어오고 판 사이는 0.18 · 0.30초지만, 여기서는 한 장씩 보이도록 늦췄습니다. 아홉 해역을 차례로 돕니다.</figcaption>
       </figure>
-      <dl class="wings-notes reveal">
-        <div><dt class="mono">01 — 원고 한 장</dt><dd>1920×1080 화면 한 장에 좌우 아래 구도를 먼저 완성하고, 맨뒤 · 중간 · 맨앞 × 좌우 6판으로 잘라 냈습니다. 잘라 낸 크기가 곧 배치 크기라 왼판은 왼쪽 아래, 오른판은 오른쪽 아래 모서리에 그대로 붙습니다. 9해역 × 6판 = 54장.</dd></div>
-        <div><dt class="mono">02 — 등장 순서</dt><dd>중간이 먼저 자리를 잡고, 맨뒤가 깊이를 채운 뒤, 맨앞이 마지막으로 화면 아래를 닫습니다. 층마다 좌 → 우. 좌우 사이 0.18초보다 층 사이 0.30초를 길게 둬야 여섯 판의 순서가 섞이지 않습니다.</dd></div>
-        <div><dt class="mono">03 — 마우스 반응</dt><dd>마우스를 따라 맨뒤 1 · 중간 0.5 · 맨앞 0.15 만큼 움직입니다. 맨앞은 화면 아래 모서리를 막는 판이라, 많이 움직이면 그 밑으로 바다가 드러나서 거의 고정했습니다.</dd></div>
-      </dl>
     </section>
 
     <div class="wrap">
