@@ -157,7 +157,7 @@ h1, h2, h3, p { margin: 0; }
 .p-hero h1 { font-size: clamp(52px, 10vw, 152px); font-weight: 800; letter-spacing: -0.05em; line-height: 0.98; margin: 16px 0 24px; }
 .p-hero .one { font-size: clamp(18px, 2vw, 26px); letter-spacing: -0.02em; color: var(--ink-2); max-width: 32em; line-height: 1.5; }
 /* 데모 열기: 평소엔 검은 알약, 마우스를 올리면 유리처럼 맑아진다
-   (반투명 판 + 뒤 흐림, 윗면 빛 한 줄, 얇은 테, 아래쪽에 프로젝트 색이 비침, 반사광이 한 번 지나감) */
+   (반투명 판 + 뒤 흐림, 윗면 빛 한 줄, 얇은 테, 아래쪽에 프로젝트 색이 비침) */
 .demo-btn {
   position: relative; isolation: isolate; overflow: hidden;
   display: inline-flex; align-items: center; gap: 8px; margin-top: 28px;
@@ -171,11 +171,6 @@ h1, h2, h3, p { margin: 0; }
     linear-gradient(180deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .35) 42%, rgba(255, 255, 255, .06) 58%, rgba(255, 255, 255, .28) 100%),
     radial-gradient(90% 120% at 50% 135%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 72%);
   opacity: 0; transition: opacity .45s ease;
-}
-.demo-btn::after {
-  content: ""; position: absolute; top: -30%; bottom: -30%; left: 0; width: 45%; z-index: -1; pointer-events: none;
-  background: linear-gradient(100deg, transparent 18%, color-mix(in srgb, var(--accent) 22%, transparent) 38%, rgba(255, 255, 255, .95) 50%, color-mix(in srgb, var(--accent) 22%, transparent) 62%, transparent 82%);
-  transform: translateX(-130%) skewX(-20deg); opacity: 0;
 }
 .demo-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .demo-row .demo-btn { margin-top: 0; }
@@ -193,15 +188,8 @@ h1, h2, h3, p { margin: 0; }
   transform: translateY(-1px);
 }
 .demo-btn:hover::before, .demo-btn:focus-visible::before { opacity: 1; }
-.demo-btn:hover::after { animation: demo-glint .9s cubic-bezier(.4, 0, .25, 1) .08s both; }
-@keyframes demo-glint {
-  0% { transform: translateX(-130%) skewX(-20deg); opacity: 0; }
-  15% { opacity: 1; }
-  100% { transform: translateX(330%) skewX(-20deg); opacity: 0; }
-}
 @media (prefers-reduced-motion: reduce) {
   .demo-btn:hover, .demo-btn:focus-visible { transform: none; }
-  .demo-btn:hover::after { animation: none; }
 }
 .demo-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
 .meta { display: grid; grid-template-columns: repeat(5, 1fr); gap: var(--g); border-top: 1px solid var(--ink); margin-top: clamp(36px, 5vw, 64px); padding-top: 16px; }
