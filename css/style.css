@@ -698,3 +698,45 @@ figcaption a { white-space: nowrap; }
 .hq-toast.done button { display: none; }
 @media (max-width: 640px) { .hq-toast { left: 10px; top: 10px; bottom: auto; max-width: calc(100% - 20px); font-size: 12px; transform: translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .hq-toast { transition: none; } }
+
+/* ───────── 향해 종이 외곽 · 컬렉션 데모 ───────── */
+/* 원본 PNG(투명 바둑판) → 종이 stroke(진열대 벽감 색). 아래 여섯은 올리면 원본으로 */
+.paper-cut { margin: 0; --niche: linear-gradient(#ddd6c9, #ece6db 55%, #e5ded2); }
+.pc-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(10px, 2vw, 28px); }
+.pc-cell { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; }
+.pc-cell img { position: absolute; left: 8%; top: 9%; width: 84%; height: 82%; max-width: none; object-fit: contain; }
+.pc-orig { background: repeating-conic-gradient(#efefed 0 25%, #fff 0 50%) 0 0 / 18px 18px; box-shadow: inset 0 0 0 1px var(--line); }
+.pc-paper { background: var(--niche); }
+.pc-paper img { filter: drop-shadow(6px 8px 10px rgba(60, 48, 32, .18)); }
+.pc-tag { position: absolute; left: 14px; top: 12px; font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+.pc-arrow { font-size: clamp(16px, 2vw, 22px); color: var(--muted); }
+.pc-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
+.pc-row li { position: relative; display: grid; place-items: center; aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; background: var(--niche); outline: none; cursor: default; }
+.pc-row img { position: absolute; left: 12%; top: 8%; width: 76%; height: 74%; max-width: none; object-fit: contain; transition: opacity .3s ease; }
+.pc-row .p { filter: drop-shadow(4px 6px 7px rgba(60, 48, 32, .16)); }
+.pc-row .o { opacity: 0; }
+.pc-row li:hover .o, .pc-row li:focus-visible .o { opacity: 1; }
+.pc-row li:hover .p, .pc-row li:focus-visible .p { opacity: 0; }
+.pc-row li:focus-visible { box-shadow: inset 0 0 0 2px var(--ink); }
+.pc-row span { position: absolute; left: 0; right: 0; bottom: 8px; text-align: center; font-size: 10.5px; letter-spacing: .04em; color: #8a8273; }
+.paper-cut figcaption { font-size: 13px; color: var(--muted); padding-top: 8px; }
+@media (max-width: 640px) {
+  .pc-pair { grid-template-columns: 1fr 1fr; }
+  .pc-cell img { top: 17%; height: 76%; }
+  .pc-tag { left: 10px; top: 9px; font-size: 10px; }
+  .pc-arrow { display: none; }
+  .pc-row { grid-template-columns: repeat(3, 1fr); }
+}
+@media (hover: none) { .paper-cut figcaption { display: none; } }
+
+/* 흰 바탕 배(demo/hyanghae/boat/) → 누르면 틀 안에서 데모의 내 컬렉션 (js/hh-boat.js) */
+.boat-box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; background: #fff; border: 1px solid var(--line); }
+.boat-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; }
+.boat-back {
+  position: absolute; left: 14px; bottom: 14px; z-index: 1; padding: 7px 12px; border: 0; border-radius: 999px;
+  background: rgba(17, 17, 17, .82); color: #fff; font: 600 12px/1.2 inherit; cursor: pointer;
+}
+.boat-back:hover { background: #111; }
+.boat-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.boat-live figcaption { font-size: 13px; color: var(--muted); padding-top: 10px; }
+@media (max-width: 640px) { .boat-box { aspect-ratio: 4 / 5; } }

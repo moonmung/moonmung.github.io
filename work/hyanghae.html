@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E2%80%94%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=12">
+  <link rel="stylesheet" href="../css/style.css?v=13">
 </head>
 <body class="t-hh">
   <header class="site-head">
@@ -179,8 +179,55 @@
         <h2>나의 진열대</h2>
         <p>보유 중, 시향해 봄, 보유 희망으로 나눠 담고 메모를 남기는 진열대</p>
       </div>
-      <!-- 진열대 — 데모의 나의 진열대(진열대 · 내 컬렉션 모두 원목 이전 색: demo/hyanghae/assets/shelf-DBPb1HFC.css, collection-Xaq4eZb5.css). 다시 찍기: node _build/hh_sea/shelf_shot.mjs -->
+      <!-- 진열대 — 데모의 나의 진열대 · 컬렉션 상세(원목 이전 색: demo/hyanghae/assets/shelf-DBPb1HFC.css, collection-Xaq4eZb5.css). 다시 찍기: node _build/hh_sea/shelf_shot.mjs -->
       <figure class="media zoomable reveal"><img src="../assets/hh/shelf.jpg?v=2" alt="나의 진열대 — 보유 중, 시향해 봄, 보유 희망 현판과 벽감에 놓인 향수병, 오른쪽 상세 카드" loading="lazy" width="1920" height="1080"></figure>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Paper cut</span>
+        <h2>향수 PNG 에 두른 종이 외곽</h2>
+        <p>일반 향수 PNG 를 세팅해 외곽에 종이 stroke 를 두르고, 진열대와 컬렉션에 오려 세운 종이처럼 놓았습니다</p>
+      </div>
+      <!-- 원본 · 종이 이미지는 데모가 쓰는 그대로 (demo/hyanghae/perfumes/{id}/original.webp · paper-texture.webp). 아래 줄은 올리면 원본으로 -->
+      <figure class="paper-cut reveal">
+        <div class="pc-pair">
+          <div class="pc-cell pc-orig">
+            <img src="../demo/hyanghae/perfumes/74041/original.webp" alt="조 말론 런던 우드 세이지 앤 씨 솔트 — 배경을 지운 일반 향수 PNG" loading="lazy">
+            <span class="pc-tag mono">원본 PNG</span>
+          </div>
+          <span class="pc-arrow mono" aria-hidden="true">→</span>
+          <div class="pc-cell pc-paper">
+            <img src="../demo/hyanghae/perfumes/74041/paper-texture.webp" alt="같은 향수에 찢긴 종이 외곽을 두른 모습" loading="lazy">
+            <span class="pc-tag mono">종이 stroke</span>
+          </div>
+        </div>
+        <ul class="pc-row">
+          <li tabindex="0"><img class="p" src="../demo/hyanghae/perfumes/68905/paper-texture.webp" alt="미스 디올 오 드 퍼퓸, 종이 외곽" loading="lazy"><img class="o" src="../demo/hyanghae/perfumes/68905/original.webp" alt="" loading="lazy"><span class="mono">Dior</span></li>
+          <li tabindex="0"><img class="p" src="../demo/hyanghae/perfumes/44894/paper-texture.webp" alt="구찌 블룸, 종이 외곽" loading="lazy"><img class="o" src="../demo/hyanghae/perfumes/44894/original.webp" alt="" loading="lazy"><span class="mono">Gucci</span></li>
+          <li tabindex="0"><img class="p" src="../demo/hyanghae/perfumes/56077/paper-texture.webp" alt="입생로랑 리브르, 종이 외곽" loading="lazy"><img class="o" src="../demo/hyanghae/perfumes/56077/original.webp" alt="" loading="lazy"><span class="mono">YSL</span></li>
+          <li tabindex="0"><img class="p" src="../demo/hyanghae/perfumes/12192/paper-texture.webp" alt="톰 포드 네롤리 포르토피노, 종이 외곽" loading="lazy"><img class="o" src="../demo/hyanghae/perfumes/12192/original.webp" alt="" loading="lazy"><span class="mono">Tom Ford</span></li>
+          <li tabindex="0"><img class="p" src="../demo/hyanghae/perfumes/12201/paper-texture.webp" alt="르 라보 상탈 33, 종이 외곽" loading="lazy"><img class="o" src="../demo/hyanghae/perfumes/12201/original.webp" alt="" loading="lazy"><span class="mono">Le Labo</span></li>
+          <li tabindex="0"><img class="p" src="../demo/hyanghae/perfumes/131717/paper-texture.webp" alt="딥티크 플레르 드 뽀, 종이 외곽" loading="lazy"><img class="o" src="../demo/hyanghae/perfumes/131717/original.webp" alt="" loading="lazy"><span class="mono">Diptyque</span></li>
+        </ul>
+        <figcaption>올리면 원본 PNG 로 돌아갑니다</figcaption>
+      </figure>
+    </section>
+
+    <section class="block wrap">
+      <div class="block-head reveal">
+        <span class="k mono">Collection</span>
+        <h2>배를 눌러 내 컬렉션으로</h2>
+        <p>서비스에서는 바다 위 배로 다가가며 진열대에 들어섭니다. 여기에는 흰 바탕에 배만 띄워 두었습니다</p>
+      </div>
+      <!-- 흰 바탕 배 → 누르면 데모의 내 컬렉션 (demo/hyanghae/boat/, js/hh-boat.js) -->
+      <figure class="media boat-live reveal">
+        <div class="boat-box">
+          <iframe class="boat-frame" data-src="../demo/hyanghae/boat/" data-kind="3d" title="향해 — 배를 눌러 내 컬렉션으로 들어가는 데모"></iframe>
+          <button type="button" class="boat-back" hidden>↺ 배로 돌아가기</button>
+        </div>
+        <figcaption>배를 누르면 데모의 내 컬렉션이 이 안에서 열리고, 컬렉션을 누르면 상세까지 볼 수 있습니다</figcaption>
+      </figure>
     </section>
 
     <div class="wrap">
@@ -198,5 +245,6 @@
   <script src="../js/main.js?v=5" defer></script>
   <script src="../js/hh-tune.js?v=2" defer></script>
   <script src="../js/hh-wings.js?v=3" defer></script>
+  <script src="../js/hh-boat.js?v=1" defer></script>
 </body>
 </html>
