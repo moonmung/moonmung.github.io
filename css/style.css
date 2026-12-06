@@ -678,3 +678,23 @@ figcaption a { white-space: nowrap; }
   .wings-zone { left: 10px; }
   .wings-now { right: 8px; padding: 4px 8px; }
 }
+
+/* 향해 맨 위 바다 — 화질 올리기 토스트 (js/hh-quality.js). 바다가 '높음'보다 낮게 뜨면 왼쪽 아래에 (위는 사이트 머리글에 가리고, 오른쪽 아래는 미니맵) */
+.hq-toast {
+  position: absolute; left: 16px; bottom: 16px; z-index: 2; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 32px);
+  padding: 8px 8px 8px 14px; border-radius: 12px; background: rgba(17, 17, 17, .82); color: #fff; font-size: 13px; line-height: 1.4;
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+  opacity: 0; transform: translateY(6px); transition: opacity .3s ease, transform .3s ease;
+}
+.hq-toast.on { opacity: 1; transform: none; }
+.hq-toast p { margin: 0; }
+.hq-toast button { flex: none; border: 0; font: inherit; cursor: pointer; }
+.hq-toast .hq-go { padding: 6px 12px; border-radius: 999px; background: #fff; color: #111; font-weight: 600; white-space: nowrap; }
+.hq-toast .hq-go:hover { background: #ececec; }
+.hq-toast .hq-x { width: 28px; height: 28px; border-radius: 50%; background: transparent; color: rgba(255, 255, 255, .75); font-size: 18px; line-height: 1; }
+.hq-toast .hq-x:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+.hq-toast button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.hq-toast.done { padding-right: 14px; }
+.hq-toast.done button { display: none; }
+@media (max-width: 640px) { .hq-toast { left: 10px; top: 10px; bottom: auto; max-width: calc(100% - 20px); font-size: 12px; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .hq-toast { transition: none; } }
