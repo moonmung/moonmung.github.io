@@ -216,6 +216,18 @@ h1, h2, h3, p { margin: 0; }
 .block-head ul { grid-column: 4 / span 7; margin: 14px 0 0; padding-left: 1.1em; color: var(--ink-2); }
 .block-head li + li { margin-top: 8px; }
 .block-head li b { color: var(--ink); }
+.block-head .src { color: var(--muted); font-size: 13px; }
+.block-head p.src { margin-top: 10px; }
+.block-head li .src { margin-left: 8px; }
+
+/* 기획의도: 고민 한 줄과 '그래서' 한 줄을 짝으로, 아래 섹션으로 이어지는 다리 */
+.intent { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--g); }
+.intent-map { grid-column: 4 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2vw, 28px); list-style: none; margin: 0; padding: 0; }
+.intent-map li { border-top: 1px solid var(--ink); padding-top: 14px; }
+.intent-map .q { font-weight: 700; line-height: 1.45; letter-spacing: -0.02em; }
+.intent-map .a { color: var(--ink-2); font-size: 15px; margin-top: 12px; }
+.intent-map .a .mono { display: block; color: var(--accent); margin-bottom: 4px; }
+.intent-end { grid-column: 4 / -1; margin-top: clamp(24px, 3vw, 36px); font-size: clamp(18px, 1.7vw, 22px); font-weight: 700; letter-spacing: -0.03em; }
 
 .media { margin: 0; }
 .media img, .media video { width: 100%; background: var(--paper-2); }
@@ -330,6 +342,8 @@ h1, h2, h3, p { margin: 0; }
   .about .lead, .about .side { grid-column: 1 / -1; }
   .about .side { margin-top: 32px; }
   .block-head .k, .block-head h2, .block-head p, .block-head ul { grid-column: 1 / -1; }
+  .intent-map, .intent-end { grid-column: 1 / -1; }
+  .intent-map { grid-template-columns: 1fr; }
   .block-head .k { padding-top: 0; margin-bottom: 8px; }
   .phones { --cols: 2 !important; }
   .grid-4 { grid-template-columns: 1fr 1fr; }
