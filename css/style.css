@@ -10,7 +10,8 @@
   --g: 12px;
   --pad: clamp(20px, 4vw, 56px);
   --max: 1440px;
-  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+  /* 영문은 고정폭, 한글(그래서, 기획의도, 태그)은 고정폭 글꼴에 없으니 본문과 같은 Pretendard로 */
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "Pretendard Variable", Pretendard, monospace;
   --sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
 }
 .t-hw { --accent: #e0782f; }
