@@ -9,7 +9,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111'/%3E%3Ctext x='16' y='22' font-size='16' font-family='sans-serif' font-weight='700' fill='%23fff' text-anchor='middle'%3E%E2%80%94%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="../css/style.css?v=9">
+  <link rel="stylesheet" href="../css/style.css?v=10">
 </head>
 <body class="t-ym">
   <header class="site-head">
@@ -27,12 +27,12 @@
     <section class="p-hero wrap">
       <span class="num mono">App</span>
       <h1>YAMU</h1>
-      <p class="one">결제는 간편하게, 소비는 야무지게. 카드 혜택, 실적, 잔고를 한 번에 챙기는 금융 앱.</p>
+      <p class="one"><span class="ib">결제는 간편하게, 소비는 야무지게.</span> <span class="ib">카드 혜택, 실적, 잔고를 <span class="nb">한 번에</span> 챙기는 금융 앱.</span></p>
       <div class="demo-row">
         <a class="demo-btn" href="../demo/yamu-app/" target="_blank" rel="noopener">데모 열기</a>
         <a class="demo-btn ghost" href="../demo/yamu-pos/" target="_blank" rel="noopener">POS 데모 열기</a>
       </div>
-      <p class="demo-note">앱은 안드로이드 앱을 웹으로 다시 만든 데모라 결제, 잔고예보, 이거 사도 될까를 실제처럼 눌러 볼 수 있습니다(최종 앱 캡처로 만든 <a href="../demo/yamu/" target="_blank" rel="noopener">클릭형 프로토타입</a>도 있어요). POS는 서버 없이 동작하는 웹 데모입니다.</p>
+      <p class="demo-note">앱은 안드로이드 앱을 웹으로 다시 만든 데모라 결제, 잔고예보, 이거 사도 될까를 실제처럼 눌러 <span class="nb">볼 수 있습니다(최종</span> 앱 캡처로 만든 <a href="../demo/yamu/" target="_blank" rel="noopener">클릭형 프로토타입</a>도 있어요). POS는 서버 없이 동작하는 웹 데모입니다.</p>
       <div class="meta">
         <div><span class="mono">Stack</span><span>Kotlin, Jetpack Compose</span></div>
         <div><span class="mono">Role</span><span>UI/UX, Android</span></div>
@@ -52,21 +52,21 @@
     <section class="block wrap">
       <div class="block-head reveal">
         <span class="k mono">기획의도</span>
-        <h2>어떤 카드로 낼까, 이거 사도 월급날까지 버틸까</h2>
-        <p>입사 2년 차, 혼자 사는 직장인의 하루를 따라가 봤습니다. 점심에는 뒤에 선 줄에 밀려 맨 앞 카드를 냈는데, 지난달 실적이 2만 원 모자라 할인은 0원이었습니다. 퇴근길에는 태블릿을 샀고, 월급 사흘 전 통장에는 2만 8천 원이 남았습니다.</p>
+        <h2><span class="ib">어떤 카드로 낼까,</span> <span class="ib">이거 사도 월급날까지 버틸까</span></h2>
+        <p>입사 2년&nbsp;차, 혼자 사는 직장인의 하루를 따라가 봤습니다. 점심에는 뒤에 선 줄에 밀려 맨 앞 카드를 냈는데, 지난달 실적이 2만&nbsp;원 모자라 할인은 0원이었습니다. 퇴근길에는 태블릿을 샀고, 월급 사흘 전 통장에는 2만&nbsp;8천&nbsp;원이 남았습니다.</p>
         <ul>
           <li>경제활동인구 1인당 신용카드 <b>4.7장</b><span class="src">삼성카드 투자설명서 2026.06</span></li>
-          <li>할인 조건과 전월 실적이 <b>카드마다 달라</b> 결제할 때마다 기억하기 어려움</li>
+          <li>할인 조건과 전월 실적이 <b>카드마다 달라</b> <span class="nb">결제할 때마다</span> 기억하기 어려움</li>
           <li>카드값, 월세가 빠지는 날이 월급날보다 먼저라 <b>지금 사도 버틸지</b> 알기 어려움</li>
         </ul>
       </div>
       <div class="intent reveal">
         <ul class="intent-map">
-        <li><p class="q">계산대 앞에서 어떤 카드가 유리한지 모른다</p><p class="a"><span class="mono">그래서</span>결제 코드 하나만 보여 주면, 실적과 남은 한도까지 따져 실제로 받는 혜택이 가장 큰 카드를 야무가 고른다. 선택은 사용자가</p></li>
-        <li><p class="q">실적이 모자란 줄 모르고 결제한다</p><p class="a"><span class="mono">그래서</span>카드마다 혜택 기준까지 얼마 남았는지, 이번 달 아직 받을 수 있는 혜택을 금액으로</p></li>
-        <li><p class="q">사고 나서야 월급 전까지 모자란 걸 안다</p><p class="a"><span class="mono">그래서</span>잔고예보로 월급날까지 잔액을 미리 그리고, ‘이거 사도 될까’로 사기 전에 산 뒤를 본다</p></li>
+        <li><p class="q"><span class="ib">계산대 앞에서</span> <span class="ib">어떤 카드가 유리한지 모른다</span></p><p class="a"><span class="mono">그래서</span><span class="ib">결제 코드 하나만 보여 주면,</span> <span class="ib">실적과 남은 한도까지 따져</span> <span class="ib">실제로 받는 혜택이 가장 큰 카드를 야무가 고른다. 선택은 사용자가</span></p></li>
+        <li><p class="q">실적이 모자란 줄 모르고 결제한다</p><p class="a"><span class="mono">그래서</span><span class="ib">카드마다 혜택 기준까지 얼마 남았는지,</span> <span class="ib">이번 달 아직 <span class="nb">받을 수 있는</span> 혜택을 금액으로</span></p></li>
+        <li><p class="q"><span class="ib">사고 나서야</span> <span class="ib">월급 전까지 모자란 걸 안다</span></p><p class="a"><span class="mono">그래서</span><span class="ib">잔고예보로 월급날까지 잔액을 미리 그리고,</span> <span class="ib">‘이거 사도 될까’로 사기 전에 산 뒤를 본다</span></p></li>
         </ul>
-        <p class="intent-end">카드 다섯 장 앞에서 망설이던 하루를, 결제 코드 하나로.</p>
+        <p class="intent-end"><span class="ib">카드 다섯 장 앞에서 망설이던 하루를,</span> <span class="ib">결제 코드 하나로.</span></p>
       </div>
     </section>
 
@@ -98,7 +98,7 @@
       <div class="block-head reveal">
         <span class="k mono">Balance, Performance</span>
         <h2>잔고, 실적</h2>
-        <p>이거 사도 될까? 사기 전후 잔고를 비교하고, 카드 실적은 더 쓰지 않고 채우는 방법부터 알려 줍니다.</p>
+        <p><span class="ib">이거 사도 될까?</span> <span class="ib">사기 전후 잔고를 비교하고,</span> <span class="ib">카드 실적은 더 쓰지 않고 채우는 방법부터 알려 줍니다.</span></p>
       </div>
       <div class="clip-block reveal">
         <figure class="phone clip">
@@ -197,7 +197,7 @@
     <div class="wrap">
       <a class="next t-hw" href="hello-world.html">
         <span class="mono">Next Web</span>
-        <h2>hello, world <span class="arr">→</span></h2>
+        <h2><span class="nb">hello, world</span> <span class="arr">→</span></h2>
       </a>
     </div>
   </main>
