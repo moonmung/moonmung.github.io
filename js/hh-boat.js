@@ -1,5 +1,5 @@
 // 향해 — 'Collection' 데모 틀 (work/hyanghae.html 의 .boat-box).
-//   iframe 은 흰 바탕의 배(demo/hyanghae/boat/)로 시작하고, 배를 누르면 그 안에서 데모 앱의 내 컬렉션으로 넘어간다.
+//   iframe 은 흰 바탕의 배(demo/hyanghae/boat/)로 시작하고, 배를 누르면 그 안에서 데모 앱의 나의 진열대로 넘어간다.
 //   앱으로 넘어가면 데모가 붙이는 'DEMO · 포트폴리오로' 띠를 숨기고(틀 안에서 포트폴리오가 또 열리지 않게)
 //   [배로 돌아가기]를 보인다. 누르면 다시 배로.
 //   iframe 은 main.js 가 화면에서 멀어지면 새것으로 갈아 끼우므로, 매번 지금의 iframe 을 찾는다.

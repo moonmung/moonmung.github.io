@@ -159,7 +159,18 @@ window.addEventListener('message', (e) => {
   if (!frame) return;
   if (typeof e.data.frameH === 'number') frame.style.height = `${e.data.frameH}px`;
   if (e.data.type === 'pb:boot' && e.data.stage === 'boat') seaReady(frame);
+  if (e.data.type === 'clip:ready') seaReady(frame);   // 데모 앱 반복 재생(demo/hyanghae/clip.js)이 진열대를 띄움
 });
+
+// 큰 화면으로 그리고 줄여 보이는 iframe (data-w · data-h) — 반쪽 칸에서도 데모가 데스크톱 배치 그대로 보이게
+//   iframe 은 data-w × data-h 로 그리고, 칸 폭에 맞춰 transform 으로 줄인다. main.js 가 iframe 을 갈아 끼워도 칸 기준이라 그대로
+(() => {
+  const boxes = [...document.querySelectorAll('.sea-box')].filter((b) => b.querySelector('iframe[data-w]'));
+  if (!boxes.length) return;
+  const fit = (box) => box.style.setProperty('--k', String(box.clientWidth / Number(box.querySelector('iframe[data-w]')?.dataset.w || box.clientWidth)));
+  const ro = new ResizeObserver((list) => list.forEach((en) => fit(en.target)));
+  boxes.forEach((b) => { fit(b); ro.observe(b); });
+})();
 // 이 스크립트보다 바다가 먼저 떴을 때 (캐시 등)
 document.querySelectorAll('.sea-live iframe').forEach((frame) => {
   try { if (frame.contentWindow?.PB?.boot?.().stages?.boat) seaReady(frame); } catch { /* 아직 안 열림 */ }

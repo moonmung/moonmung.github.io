@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>향해 — 배를 눌러 내 컬렉션으로</title>
+<title>향해 — 배를 눌러 진열대로</title>
 <!--
   포트폴리오 향해 페이지의 'Collection' 데모 (work/hyanghae.html 의 iframe). 팀 저장소의 코드가 아니라 포트폴리오 쪽에서 더한 페이지다.
   흰 바탕에 배(랜딩과 같은 boat_v2.meshopt.glb)만 띄워 두고, 배를 누르면 카메라가 배로 다가가며 화면이 하얗게 덮인 뒤
-  데모 앱의 내 컬렉션(#/shelf?stage=collection)으로 넘어간다 — 서비스에서 메인 → 진열대로 갈 때 배로 줌인하는 전환(cabin-in.js)을 줄인 것.
+  데모 앱의 나의 진열대(#/shelf)로 넘어간다 — 서비스에서 메인 → 진열대로 갈 때 배로 줌인하는 전환(cabin-in.js)을 줄인 것.
   three.js 는 데모가 이미 싣는 조각을 그대로 쓴다 (내보낸 이름이 줄여져 있어 아래 import 에 원래 이름을 적어 둠).
 -->
 <style>
@@ -36,7 +36,7 @@
 <body>
 <canvas id="stage" tabindex="-1" aria-hidden="true"></canvas>
 <div id="shadow"></div>
-<button id="hint" type="button"><span>배를 눌러 내 컬렉션으로</span><span class="arr">→</span></button>
+<button id="hint" type="button"><span>배를 눌러 진열대로</span><span class="arr">→</span></button>
 <div id="load">LOADING BOAT</div>
 <div id="veil"></div>
 <script type="module">
@@ -48,7 +48,7 @@
   import { GLTFLoader } from '../assets/GLTFLoader-8xTTyrr6.js';
   import { MeshoptDecoder } from '../assets/meshopt_decoder.module-KQ-CQMxv.js';
 
-  const TARGET = '../#/shelf?stage=collection';
+  const TARGET = '../#/shelf';
   const ENTER_MS = 1150;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -120,7 +120,7 @@
   // 배로 들어가기 — 카메라가 배를 향해 곧게 다가가고(거리를 기하급수로 줄여 일정한 비율로 커진다), 끝에서 하얗게 덮는다
   let enterAt = 0;
   const ensureDemoSession = () => {
-    // 데모(목데이터)는 아무 계정이나 받는다 — 처음 온 사람도 로그인 화면 없이 내 컬렉션이 보이게 데모의 체험 계정을 넣어 둔다
+    // 데모(목데이터)는 아무 계정이나 받는다 — 처음 온 사람도 로그인 화면 없이 진열대가 보이게 데모의 체험 계정을 넣어 둔다
     try {
       if (!localStorage.getItem('hyanghae-auth')) {
         localStorage.setItem('hyanghae-auth', JSON.stringify({ state: { accessToken: 'mock-access-token', user: { id: 1, email: 'tester@hyanghae.dev', nickname: '향해테스터' } }, version: 0 }));

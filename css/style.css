@@ -740,3 +740,10 @@ figcaption a { white-space: nowrap; }
 .boat-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
 .boat-live figcaption { font-size: 13px; color: var(--muted); padding-top: 10px; }
 @media (max-width: 640px) { .boat-box { aspect-ratio: 4 / 5; } }
+
+/* 향해 진열대 — 반쪽 반복 재생 + 오른쪽 글. iframe 은 1600×900 으로 그려 칸 폭에 맞춰 줄임(--k, js/main.js) */
+.half { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(24px, 4vw, 64px); align-items: center; }
+.half-note { margin: 0; font-size: clamp(17px, 1.6vw, 22px); line-height: 1.6; letter-spacing: -.02em; color: var(--ink-2); word-break: keep-all; }
+.shelf-clip .sea-box { aspect-ratio: 16 / 9; background: #e4ddd2; }
+.shelf-clip .sea-frame[data-w] { inset: 0 auto auto 0; width: 1600px; height: 900px; transform: scale(var(--k, .4)); transform-origin: 0 0; }
+@media (max-width: 760px) { .half { grid-template-columns: 1fr; } }
