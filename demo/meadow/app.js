@@ -1,6 +1,7 @@
 // GitHub 초원 — 시안의 MeadowSection.tsx(React)를 그대로 옮긴 바닐라 바인딩.
 // 엔진 · 모델 · 식물 SVG는 시안 원본을 묶은 meadow-engine.js를 그대로 씁니다.
 import { MeadowEngine, buildFieldModel, FIELD_DEFS, levelOf } from './meadow-engine.js';
+import { installFastAtlas } from './atlas-fast.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // 시안 목 데이터의 '내 프로필'(meadow_seed 424242 · 커밋 1,284) — 같은 시드면 늘 같은 초원
@@ -9,7 +10,8 @@ const model = buildFieldModel({ counts: null, seed: 424242, reduce, commitsHint:
 const $ = (id) => document.getElementById(id);
 const root = document.documentElement;
 const box = $('box'), canvas = $('field'), defs = $('defs'), grid = $('grid'), meta = $('meta');
-defs.innerHTML = FIELD_DEFS;
+// 아틀라스는 미리 잰 상자 표로 나눠 굽는다(atlas-fast.js). 엔진 번들이 표와 맞지 않을 때만 원래처럼 숨김 defs를 채운다
+if (!installFastAtlas(MeadowEngine, FIELD_DEFS)) defs.innerHTML = FIELD_DEFS;
 
 let view = 'field';
 let dark = root.dataset.theme === 'dark';
