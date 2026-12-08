@@ -254,7 +254,6 @@
         <button type="button" data-mode="mock" aria-pressed="true">예시 데이터</button>
         <button type="button" data-mode="empty" aria-pressed="false">비어 있을 때</button>
       </div>
-      <p class="hwn-note">예시 글, 사람은 시안 목데이터(가상의 사용자)이고 사진 자리는 그라데이션이에요. ‘비어 있을 때’는 시안의 빈 화면 문구 그대로입니다.</p>
     </div>`;
 
   const panel = host.querySelector('.hwn-panel');
